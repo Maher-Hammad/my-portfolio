@@ -938,8 +938,7 @@ if(hero&&!reduce&&fine){
 <script>
 (function () {
   "use strict";
-  var NTFY_URL = "https://ntfy.sh/maher-portfolio-jsfc247tfk5zmttx";
-  var EMAIL_URL = "https://formsubmit.co/ajax/maher-hammad@hotmail.com";
+  var WORKER_URL = "https://portfolio-alerts.maher-hammad.workers.dev";
 
   /* Owner opt-out: ?owner=1 marks this browser as the owner's device */
   try {
@@ -995,49 +994,27 @@ if(hero&&!reduce&&fine){
   function send() {
     if (sent) return;
     sent = true;
-    var summary =
-      "Page: " + data.page + "\n" +
-      "From: " + data.referrer + "\n" +
-      "IP: " + (data.ip || "unknown") + "\n" +
-      "Location: " + [data.city, data.region, data.country].filter(Boolean).join(", ") + "\n" +
-      "ISP: " + (data.isp || "unknown") + "\n" +
-      "Device: " + data.device + " | " + data.os + " | " + data.browser + "\n" +
-      "Screen: " + data.screen + " | Language: " + data.language + "\n" +
-      "Time: " + data.localTime + " (" + data.timezone + ")";
-    try {
-      fetch(NTFY_URL, {
-        method: "POST",
-        headers: { "Title": "New visitor on your portfolio", "Tags": "eyes" },
-        body: summary,
-        keepalive: true
-      }).catch(function () {});
-    } catch (e) { /* fail silently */ }
     try {
       var payload = {
-        _subject: "New visitor on your portfolio",
-        _template: "table",
-        _captcha: "false",
-        name: "Portfolio Visitor Tracker",
-        message: summary,
-        Page: data.page,
-        Referrer: data.referrer,
-        IP: data.ip,
-        Country: data.country,
-        City: data.city,
-        Region: data.region,
-        ISP: data.isp,
-        Device: data.device,
-        OS: data.os,
-        Browser: data.browser,
-        Screen: data.screen,
-        Language: data.language,
-        Time: data.localTime,
-        Timezone: data.timezone,
-        UserAgent: data.userAgent
+        page: data.page,
+        referrer: data.referrer,
+        ip: data.ip,
+        country: data.country,
+        city: data.city,
+        region: data.region,
+        isp: data.isp,
+        device: data.device,
+        os: data.os,
+        browser: data.browser,
+        screen: data.screen,
+        language: data.language,
+        localTime: data.localTime,
+        timezone: data.timezone,
+        userAgent: data.userAgent
       };
-      fetch(EMAIL_URL, {
+      fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         keepalive: true
       }).catch(function () {});
