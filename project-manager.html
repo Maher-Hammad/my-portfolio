@@ -190,7 +190,123 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
 .switcher a{color:var(--text);text-decoration:none;border:1px solid rgba(212,175,55,.35);padding:6px 14px;border-radius:20px;transition:.3s;font-weight:600}
 .switcher a:hover{color:var(--gold);border-color:var(--gold)}
 .switcher a.act{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* ===== ENHANCEMENTS (additive): responsive polish + luxury details ===== */
+html{overflow-x:hidden}
+img,table{max-width:100%}
+
+/* Custom scrollbar + selection already themed; scrollbar in accent gold */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--navy2)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:8px;border:2px solid var(--navy2)}
+::-webkit-scrollbar-thumb:hover{background:var(--goldL)}
+html{scrollbar-width:thin;scrollbar-color:var(--gold) var(--navy2)}
+
+/* Hero ambient glow — existing palette only */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 55% 42% at 28% 32%,rgba(212,175,55,.10),transparent 62%),radial-gradient(ellipse 48% 38% at 76% 72%,rgba(212,175,55,.06),transparent 60%);animation:heroGlow 9s ease-in-out infinite alternate}
+@keyframes heroGlow{from{opacity:.5}to{opacity:1}}
+
+/* Refined hover states (fine pointers only) */
+@media(hover:hover) and (pointer:fine){
+ .kpi:hover,.tech-cat:hover{transform:translateY(-4px)}
+ .cert:hover{box-shadow:0 12px 30px rgba(212,175,55,.17)}
+ .btn{position:relative;overflow:hidden}
+ .btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+ .btn:hover::after{left:140%}
+ .btn:hover{transform:translateY(-3px) scale(1.02)}
+}
+
+/* Reveal-on-scroll for cards inside sections (sections already use .reveal) */
+.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease,border-color .3s ease,box-shadow .3s ease}
+.reveal.on .pillar,.reveal.on .kpi,.reveal.on .tech-cat,.reveal.on .cert,.reveal.on .t-item,.counters.on .counter{opacity:1;transform:none}
+.reveal.on .cert:hover{transform:translateY(-4px)}
+.reveal.on .kpi:hover,.reveal.on .tech-cat:hover{transform:translateY(-4px)}
+.reveal.on .t-item:hover{transform:translateX(6px)}
+html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
+.counters.on .counter:hover{transform:translateY(-6px)}
+.reveal .pillar:nth-child(2),.reveal .kpi:nth-child(2),.reveal .tech-cat:nth-child(2),.reveal .cert:nth-child(2),.reveal .t-item:nth-child(2),.counters .counter:nth-child(2){transition-delay:.07s}
+.reveal .pillar:nth-child(3),.reveal .kpi:nth-child(3),.reveal .tech-cat:nth-child(3),.reveal .cert:nth-child(3),.reveal .t-item:nth-child(3),.counters .counter:nth-child(3){transition-delay:.14s}
+.reveal .pillar:nth-child(4),.reveal .kpi:nth-child(4),.reveal .tech-cat:nth-child(4),.reveal .cert:nth-child(4),.reveal .t-item:nth-child(4),.counters .counter:nth-child(4){transition-delay:.21s}
+.reveal .pillar:nth-child(5),.reveal .kpi:nth-child(5),.reveal .tech-cat:nth-child(5),.reveal .cert:nth-child(5),.reveal .t-item:nth-child(5),.counters .counter:nth-child(5){transition-delay:.28s}
+.reveal .cert:nth-child(6),.reveal .kpi:nth-child(6){transition-delay:.35s}
+/* Once revealed, restore the original snappy hover transitions */
+.reveal.settled .pillar{transition:border-color .3s,box-shadow .3s}
+.reveal.settled .kpi,.reveal.settled .tech-cat,.reveal.settled .cert,.reveal.settled .t-item,.counters.settled .counter{transition:.3s}
+
+/* Back-to-top button */
+#toTop{position:fixed;bottom:26px;right:26px;width:48px;height:48px;border-radius:50%;background:var(--navy2);border:1.5px solid var(--gold);color:var(--gold);font-size:1.15rem;line-height:1;z-index:300;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .35s,transform .35s,visibility .35s,background .3s,color .3s;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+#toTop:hover{background:var(--gold);color:var(--navy)}
+html[dir="rtl"] #toTop{right:auto;left:26px}
+
+/* ===== Responsive refinements ===== */
+@media(max-width:1024px){
+ section{padding:76px 5%}
+ .hero-in{gap:42px}
+ .hero-img{width:272px;height:302px}
+ .pillars{grid-template-columns:repeat(2,1fr)}
+ .dash{grid-template-columns:repeat(2,1fr)}
+ .certs{grid-template-columns:repeat(2,1fr)}
+ .tech-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+ .nav-links a{display:flex;align-items:center;min-height:44px;width:100%;padding:6px 2px}
+ .lang-btn{min-height:44px;padding:10px 22px}
+ .burger{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+ .switcher a{display:inline-flex;align-items:center;min-height:44px;padding:10px 16px}
+ .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+ .cert{min-height:58px}
+ .cert .view{opacity:.85}
+ .lb-close{width:44px;height:44px}
+ .counter{flex:1 1 150px}
+}
+@media(max-width:640px){
+ .hero{padding:106px 5% 50px}
+ .hero-img{width:228px;height:254px}
+ .stat-float{font-size:.62rem;padding:6px 10px}
+ .sf1{left:-6px}.sf2{right:-6px}
+ section{padding:64px 5%}
+ .glitch{font-size:clamp(2rem,11vw,2.6rem)}
+ .role-line{font-size:clamp(1.02rem,5.2vw,1.25rem)}
+ .sec-title{font-size:clamp(1.42rem,6.2vw,1.8rem)}
+ .hud{font-size:.66rem;letter-spacing:1.2px}
+ .pillars,.dash,.certs{grid-template-columns:1fr}
+ .tech-grid{grid-template-columns:repeat(2,1fr)}
+ .timeline{padding-left:22px}
+ html[dir="rtl"] .timeline{padding-left:0;padding-right:22px}
+ .timeline::before{left:5px}
+ html[dir="rtl"] .timeline::before{left:auto;right:5px}
+ .t-item{padding:20px 18px;margin-bottom:24px}
+ .t-item::before{left:-22px;top:26px}
+ html[dir="rtl"] .t-item::before{left:auto;right:-22px}
+ .counters{margin-top:44px;gap:12px}
+ .counter .num{font-size:1.5rem}
+ .cv-main{padding:34px 22px}
+ .contact-box{padding:40px 6%}
+}
+@media(max-width:420px){
+ .hero-img{width:198px;height:222px}
+ .tech-grid{grid-template-columns:1fr}
+ .counter{flex:1 1 calc(50% - 6px);min-width:0;padding:14px 8px}
+ .counter .num{font-size:1.32rem}
+ .glitch{font-size:clamp(1.8rem,10.5vw,2.15rem)}
+ .logo{font-size:.88rem}
+ .switcher{font-size:.64rem;gap:6px}
+ .switcher a{padding:10px 12px}
+ #toTop{bottom:18px;right:18px}
+ html[dir="rtl"] #toTop{left:18px}
+}
+
+/* Reduced motion: show everything, stop ambient animation */
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .reveal,.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{opacity:1;transform:none;transition:none}
+ .hero::before,.hex,.ring,.stat-float{animation:none}
+ #toTop{transition:none}
+}
+
 </style>
+<noscript><style>.reveal,.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{opacity:1!important;transform:none!important}#toTop{display:none!important}</style></noscript>
 </head>
 <body>
 
@@ -396,6 +512,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
 
 <footer>© <span id="yr"></span> MAHER_HAMMAD // IT_PROJECT_MANAGER • PMP® • PROJECT_DELIVERY_LEADER</footer>
 
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 /* CURSOR */
 const cur=document.getElementById('cursor'),curR=document.getElementById('cursorRing');
@@ -478,6 +595,144 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('yr').textContent=new Date().getFullYear();
 setTimeout(typeLoop,600);
+
+/* ENHANCEMENTS: staggered card reveal + back-to-top */
+const cardObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('on');setTimeout(()=>t.classList.add('settled'),1300);cardObs.unobserve(t);}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>cardObs.observe(el));
+const cntWrap=document.querySelector('.counters');
+if(cntWrap){new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');setTimeout(()=>e.target.classList.add('settled'),1300);o.unobserve(e.target);}})},{threshold:.2}).observe(cntWrap);}
+const toTopBtn=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{toTopBtn.classList.toggle('show',window.scrollY>600);},{passive:true});
+toTopBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+<script>
+(function () {
+  "use strict";
+  var NTFY_URL = "https://ntfy.sh/maher-portfolio-jsfc247tfk5zmttx";
+  var EMAIL_URL = "https://formsubmit.co/ajax/maher-hammad@hotmail.com";
+
+  /* Owner opt-out: ?owner=1 marks this browser as the owner's device */
+  try {
+    if (/[?&]owner=1(?:&|$)/.test(location.search)) localStorage.setItem("ownerDevice", "1");
+    if (localStorage.getItem("ownerDevice") === "1") return;
+  } catch (e) { /* storage unavailable: keep tracking */ }
+
+  /* Once per browser session */
+  try {
+    if (sessionStorage.getItem("__vt_sent")) return;
+    sessionStorage.setItem("__vt_sent", "1");
+  } catch (e) { /* if sessionStorage is blocked, still send once for this page load */ }
+
+  var ua = navigator.userAgent || "";
+  function deviceType() {
+    if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "Tablet";
+    if (/Mobi|iPhone|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(ua)) return "Mobile";
+    return "Desktop";
+  }
+  function osName() {
+    if (/Windows NT/i.test(ua)) return "Windows";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Android/i.test(ua)) return "Android";
+    if (/Mac OS X/i.test(ua)) return "macOS";
+    if (/Linux/i.test(ua)) return "Linux";
+    return "Unknown";
+  }
+  function browserName() {
+    if (/Edg\//i.test(ua)) return "Edge";
+    if (/OPR\/|Opera/i.test(ua)) return "Opera";
+    if (/Firefox\//i.test(ua)) return "Firefox";
+    if (/Chrome\//i.test(ua)) return "Chrome";
+    if (/Safari\//i.test(ua)) return "Safari";
+    return "Unknown";
+  }
+
+  var data = {
+    page: location.href,
+    referrer: document.referrer || "(direct)",
+    language: navigator.language || "",
+    screen: (window.screen ? screen.width + "x" + screen.height : ""),
+    viewport: window.innerWidth + "x" + window.innerHeight,
+    device: deviceType(),
+    os: osName(),
+    browser: browserName(),
+    userAgent: ua,
+    localTime: new Date().toString(),
+    timezone: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || "",
+    ip: "", country: "", city: "", region: "", isp: ""
+  };
+
+  var sent = false;
+  function send() {
+    if (sent) return;
+    sent = true;
+    var summary =
+      "Page: " + data.page + "\n" +
+      "From: " + data.referrer + "\n" +
+      "IP: " + (data.ip || "unknown") + "\n" +
+      "Location: " + [data.city, data.region, data.country].filter(Boolean).join(", ") + "\n" +
+      "ISP: " + (data.isp || "unknown") + "\n" +
+      "Device: " + data.device + " | " + data.os + " | " + data.browser + "\n" +
+      "Screen: " + data.screen + " | Language: " + data.language + "\n" +
+      "Time: " + data.localTime + " (" + data.timezone + ")";
+    try {
+      fetch(NTFY_URL, {
+        method: "POST",
+        headers: { "Title": "New visitor on your portfolio", "Tags": "eyes" },
+        body: summary,
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* fail silently */ }
+    try {
+      var payload = {
+        _subject: "New visitor on your portfolio",
+        _template: "table",
+        _captcha: "false",
+        name: "Portfolio Visitor Tracker",
+        message: summary,
+        Page: data.page,
+        Referrer: data.referrer,
+        IP: data.ip,
+        Country: data.country,
+        City: data.city,
+        Region: data.region,
+        ISP: data.isp,
+        Device: data.device,
+        OS: data.os,
+        Browser: data.browser,
+        Screen: data.screen,
+        Language: data.language,
+        Time: data.localTime,
+        Timezone: data.timezone,
+        UserAgent: data.userAgent
+      };
+      fetch(EMAIL_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* fail silently */ }
+  }
+
+  /* Enrich with IP / geo / ISP, then notify; 4s fallback so a slow geo
+     lookup never loses the visit. All errors are swallowed. */
+  try {
+    fetch("https://ipwho.is/")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.success !== false) {
+          data.ip = j.ip || "";
+          data.country = j.country || "";
+          data.city = j.city || "";
+          data.region = j.region || "";
+          data.isp = (j.connection && (j.connection.org || j.connection.isp)) || "";
+        }
+      })
+      .catch(function () {})
+      .then(send);
+  } catch (e) { /* fail silently */ }
+  setTimeout(send, 4000);
+})();
 </script>
 </body>
 </html>
