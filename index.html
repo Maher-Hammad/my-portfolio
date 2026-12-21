@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maher Hammad | IT Manager • PMP® • Kuwait</title>
 <meta name="description" content="Maher Hammad — IT Manager & PMP® Certified Leader. 14+ years leading enterprise technology across Kuwait's mega projects.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maher Hammad — IT Manager | PMP®">
+<meta property="og:description" content="IT Manager &amp; PMP® leader with 14+ years running enterprise technology — strategy, teams, budgets and digital transformation across Kuwait's largest projects.">
+<meta property="og:url" content="https://maher-hammad.github.io/my-portfolio/">
+<meta property="og:image" content="https://maher-hammad.github.io/my-portfolio/og-it-manager.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maher Hammad — IT Manager | PMP®">
+<meta name="twitter:description" content="IT Manager &amp; PMP® leader with 14+ years running enterprise technology — strategy, teams, budgets and digital transformation across Kuwait's largest projects.">
+<meta name="twitter:image" content="https://maher-hammad.github.io/my-portfolio/og-it-manager.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Cairo:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#060D1F;--navy2:#0C1730;--navy3:#16264A;--gold:#D4AF37;--goldL:#F0D585;
@@ -463,6 +474,22 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
  .reveal.on .cert,.reveal.on .ops-panel,.reveal.on .ops-cell{animation:none}
  .hero::before{transform:none}
 }
+/* ===== ROUND 5: CONTACT FORM / VCARD / I18N ===== */
+.cform{position:relative;max-width:640px;margin:30px auto 0;text-align:start}
+.cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.cf-row{grid-template-columns:1fr}}
+.cf-field{margin-bottom:14px}
+.cf-field label{display:block;font-size:.78rem;font-weight:700;color:var(--goldL);margin-bottom:6px;letter-spacing:.4px}
+.cf-field input,.cf-field textarea{width:100%;background:rgba(6,13,31,.65);border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:12px 14px;color:var(--white);font-family:inherit;font-size:.9rem;transition:border-color .3s,box-shadow .3s}
+.cf-field input:focus,.cf-field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.cf-field textarea{resize:vertical;min-height:110px}
+.cform .hp{display:none!important}
+.cf-send{cursor:pointer;width:100%}
+.form-msg{margin-top:14px;font-size:.86rem;min-height:1.2em;text-align:center}
+.form-msg.ok{color:var(--green)}
+.form-msg.err{color:#FF7A7A}
+button.qc-btn{font-family:inherit;cursor:pointer}
+.cert-logo img.odoo-logo{width:38px;height:auto;max-height:24px;object-fit:contain}
 </style>
 <noscript><style>.reveal,.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{opacity:1!important;transform:none!important}#toTop{display:none!important}</style></noscript>
 </head>
@@ -515,16 +542,15 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
         <a href="#contact" class="btn btn-ghost" data-en="Initiate Contact" data-ar="ابدأ التواصل">Initiate Contact</a>
       </div>
       <div class="quick-contact">
-        <a class="qc-btn" href="tel:+96550384844">📞 <span data-en="Call" data-ar="اتصال">Call</span></a>
-        <a class="qc-btn" href="https://wa.me/96550384844" target="_blank" rel="noopener">💬 <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
-        <a class="qc-btn" href="mailto:Maher-Hammad@hotmail.com">📧 <span data-en="Email" data-ar="البريد الإلكتروني">Email</span></a>
+        <a class="qc-btn" href="#contact">✉️ <span data-en="Send a message" data-ar="أرسل رسالة">Send a message</span></a>
+        <button class="qc-btn" type="button" onclick="saveContact()">💾 <span data-en="Save my contact" data-ar="احفظ جهة اتصالي">Save my contact</span></button>
       </div>
     </div>
     <div class="hero-img">
       <div class="ring"></div>
       <div class="hex"><div class="in"><img src="profile.jpg" alt="Maher Hammad — IT Manager" onerror="this.style.display='none'"></div></div>
-      <div class="stat-float sf1">PMP® Certified ✓</div>
-      <div class="stat-float sf2">$1M+ Budgets</div>
+      <div class="stat-float sf1" data-en="PMP® Certified ✓" data-ar="PMP® معتمد ✓">PMP® Certified ✓</div>
+      <div class="stat-float sf2" data-en="$1M+ Budgets" data-ar="ميزانيات +1M$">$1M+ Budgets</div>
     </div>
   </div>
   <div class="counters">
@@ -540,7 +566,7 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
 <!-- OPS STRIP -->
 <section id="ops" class="reveal ops-sec">
   <div class="ops-panel ops-strip">
-    <div class="ops-head"><span>// OPERATIONS_METRICS</span><span class="ops-live"><span class="avail-dot"></span>LIVE</span></div>
+    <div class="ops-head"><span data-en="// OPERATIONS_METRICS" data-ar="// مؤشرات العمليات">// OPERATIONS_METRICS</span><span class="ops-live" data-en='<span class="avail-dot"></span>LIVE' data-ar='<span class="avail-dot"></span>مباشر'><span class="avail-dot"></span>LIVE</span></div>
     <div class="ops-grid">
       <div class="ops-cell"><div class="ops-num" data-target="14" data-suffix="+">0</div><div class="ops-lbl" data-en="Years of Experience" data-ar="سنة خبرة">Years of Experience</div></div>
       <div class="ops-cell"><div class="ops-num" data-target="10" data-suffix="+">0</div><div class="ops-lbl" data-en="Team Members Led" data-ar="أعضاء فريق بقيادتي">Team Members Led</div></div>
@@ -552,7 +578,7 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
 
 <!-- PILLARS -->
 <section id="pillars" class="reveal">
-  <div class="sec-tag">// LEADERSHIP_CORE</div>
+  <div class="sec-tag" data-en="// LEADERSHIP_CORE" data-ar="// جوهر القيادة">// LEADERSHIP_CORE</div>
   <h2 class="sec-title" data-en='What I Bring as Your <span>IT Manager</span>' data-ar='ماذا أقدم <span>كمدير لتكنولوجيا المعلومات</span>'>What I Bring as Your <span>IT Manager</span></h2>
   <p class="sec-sub" data-en="Four pillars proven across Kuwait's most demanding environments." data-ar="أربعة أركان مثبتة في أكثر البيئات تطلباً.">Four pillars proven across Kuwait's most demanding environments.</p>
   <div class="pillars">
@@ -577,40 +603,40 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
 
 <!-- JOURNEY -->
 <section id="journey" class="reveal">
-  <div class="sec-tag">// CAREER_LOG</div>
+  <div class="sec-tag" data-en="// CAREER_LOG" data-ar="// سجل المسيرة">// CAREER_LOG</div>
   <h2 class="sec-title" data-en='Career <span>Journey</span>' data-ar='المسيرة <span>المهنية</span>'>Career <span>Journey</span></h2>
   <p class="sec-sub" data-en="From hands-on engineer to IT leadership — every layer mastered." data-ar="من مهندس ميداني إلى قيادة تقنية — إتقان كل المستويات.">From hands-on engineer to IT leadership — every layer mastered.</p>
   <div class="timeline">
-    <div class="t-item"><div class="t-date">2025 — PRESENT</div>
+    <div class="t-item"><div class="t-date" data-en="2025 — PRESENT" data-ar="2025 — حتى الآن">2025 — PRESENT</div>
       <div class="t-role" data-en="IT Project Manager" data-ar="مدير مشاريع تكنولوجيا المعلومات">IT Project Manager</div>
       <div class="t-org" data-en="Insiyabi IT Co. — Environment Public Authority (EPA), Kuwait" data-ar="شركة انسيابي — الهيئة العامة للبيئة، الكويت">Insiyabi IT Co. — Environment Public Authority (EPA), Kuwait</div>
       <p data-en="Leading IT & telecom delivery for a government authority: enterprise voice (Alcatel OXE, SIP, ALE SBC), hybrid cloud on Azure & VMware, and operational handover."
          data-ar="قيادة تسليم مشاريع التقنية والاتصالات لجهة حكومية: أنظمة صوت مؤسسية، سحابة هجينة عبر Azure و VMware، وتسليم تشغيلي.">Leading IT & telecom delivery for a government authority: enterprise voice (Alcatel OXE, SIP, ALE SBC), hybrid cloud on Azure & VMware, and operational handover.</p>
-      <div class="chips"><span class="chip">Gov Sector</span><span class="chip">Azure</span><span class="chip">VMware</span><span class="chip">Telecom</span></div></div>
+      <div class="chips"><span class="chip" data-en="Gov Sector" data-ar="القطاع الحكومي">Gov Sector</span><span class="chip">Azure</span><span class="chip">VMware</span><span class="chip" data-en="Telecom" data-ar="اتصالات">Telecom</span></div></div>
     <div class="t-item"><div class="t-date">2019 — 2025</div>
       <div class="t-role" data-en="IT Manager" data-ar="مدير تكنولوجيا المعلومات">IT Manager</div>
       <div class="t-org" data-en="WTE Wassertechnik GmbH — Umm Al Hayman Mega Project, Kuwait" data-ar="WTE الألمانية — مشروع أم الهيمان الضخم، الكويت">WTE Wassertechnik GmbH — Umm Al Hayman Mega Project, Kuwait</div>
       <p data-en="Directed the entire IT function for a German multinational on Kuwait's largest water-treatment project: $1M+ budgets, 10+ team, 15+ vendors, hybrid infrastructure, ERP automation — cutting delays 35% and halving incident resolution time."
          data-ar="إدارة كاملة لقطاع التقنية لشركة ألمانية عالمية في أكبر مشروع معالجة مياه بالكويت: ميزانيات +1M$، فريق +10، موردون +15، بنية هجينة، وأتمتة ERP — خفض التأخير 35% وتقليص زمن الحوادث للنصف.">Directed the entire IT function for a German multinational on Kuwait's largest water-treatment project: $1M+ budgets, 10+ team, 15+ vendors, hybrid infrastructure, ERP automation — cutting delays 35% and halving incident resolution time.</p>
-      <div class="chips"><span class="chip">Full IT Ownership</span><span class="chip">$1M+ Budget</span><span class="chip">Dynamics 365</span><span class="chip">95% On-Time</span></div></div>
+      <div class="chips"><span class="chip" data-en="Full IT Ownership" data-ar="إدارة تقنية شاملة">Full IT Ownership</span><span class="chip" data-en="$1M+ Budget" data-ar="ميزانية +1M$">$1M+ Budget</span><span class="chip">Dynamics 365</span><span class="chip" data-en="95% On-Time" data-ar="95% بالموعد">95% On-Time</span></div></div>
     <div class="t-item"><div class="t-date">2016 — 2019</div>
       <div class="t-role" data-en="Senior IT Administrator" data-ar="مسؤول أنظمة أول">Senior IT Administrator</div>
       <div class="t-org" data-en="B.Online (formerly Gulfnet) — ISP, Kuwait" data-ar="B.Online (جلف نت سابقاً) — مزود إنترنت، الكويت">B.Online (formerly Gulfnet) — ISP, Kuwait</div>
       <p data-en="The technical foundation of my leadership: enterprise Windows Server, AD, M365, VMware/Hyper-V/Proxmox, Veeam, SAN/NAS, FortiGate security & full datacenter operations."
          data-ar="الأساس التقني لقيادتي: خوادم Windows المؤسسية، AD، M365، الافتراضية، Veeam، التخزين، أمن FortiGate وعمليات مركز بيانات كاملة.">The technical foundation of my leadership: enterprise Windows Server, AD, M365, VMware/Hyper-V/Proxmox, Veeam, SAN/NAS, FortiGate security & full datacenter operations.</p>
-      <div class="chips"><span class="chip">Windows Server</span><span class="chip">Virtualization</span><span class="chip">Datacenter</span></div></div>
+      <div class="chips"><span class="chip">Windows Server</span><span class="chip" data-en="Virtualization" data-ar="الافتراضية">Virtualization</span><span class="chip" data-en="Datacenter" data-ar="مركز البيانات">Datacenter</span></div></div>
     <div class="t-item"><div class="t-date">2012 — 2016</div>
       <div class="t-role" data-en="IT Project Engineer" data-ar="مهندس مشاريع تقنية">IT Project Engineer</div>
       <div class="t-org" data-en="Al-Diyar United — Kuwait Petroleum Corporation (KPC)" data-ar="الديار المتحدة — مؤسسة البترول الكويتية (KPC)">Al-Diyar United — Kuwait Petroleum Corporation (KPC)</div>
       <p data-en="Enterprise oil & gas environment: Windows domain for 3,000+ users, 150+ L2/L3 tickets weekly via BMC Remedy."
          data-ar="بيئة نفط وغاز مؤسسية: بنية Windows لأكثر من 3000 مستخدم و+150 تذكرة أسبوعياً.">Enterprise oil & gas environment: Windows domain for 3,000+ users, 150+ L2/L3 tickets weekly via BMC Remedy.</p>
-      <div class="chips"><span class="chip">Oil & Gas</span><span class="chip">3000+ Users</span></div></div>
+      <div class="chips"><span class="chip" data-en="Oil &amp; Gas" data-ar="النفط والغاز">Oil & Gas</span><span class="chip" data-en="3000+ Users" data-ar="+3000 مستخدم">3000+ Users</span></div></div>
   </div>
 </section>
 
 <!-- IMPACT -->
 <section id="impact" class="reveal">
-  <div class="sec-tag">// PERFORMANCE_METRICS</div>
+  <div class="sec-tag" data-en="// PERFORMANCE_METRICS" data-ar="// مؤشرات الأداء">// PERFORMANCE_METRICS</div>
   <h2 class="sec-title" data-en='Management <span>Impact</span>' data-ar='أثر <span>الإدارة</span>'>Management <span>Impact</span></h2>
   <p class="sec-sub" data-en="Numbers a board understands." data-ar="أرقام تفهمها الإدارة العليا.">Numbers a board understands.</p>
   <div class="dash">
@@ -625,60 +651,60 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
 
 <!-- MISSIONS -->
 <section id="missions" class="reveal">
-  <div class="sec-tag">// SELECTED_MISSIONS</div>
+  <div class="sec-tag" data-en="// SELECTED_MISSIONS" data-ar="// مهام مختارة">// SELECTED_MISSIONS</div>
   <h2 class="sec-title" data-en='Selected <span>Missions</span>' data-ar='مهام <span>مختارة</span>'>Selected <span>Missions</span></h2>
   <p class="sec-sub" data-en="Real engagements, real scope — what was needed, what I did, and what it delivered." data-ar="مهام حقيقية بنطاق حقيقي — ماذا كان مطلوباً، وماذا فعلت، وماذا تحقق.">Real engagements, real scope — what was needed, what I did, and what it delivered.</p>
   <div class="missions">
     <article class="mission">
-      <div class="m-tag">WTE WASSERTECHNIK — KUWAIT • 2019 — 2025</div>
+      <div class="m-tag" data-en="WTE WASSERTECHNIK — KUWAIT • 2019 — 2025" data-ar="WTE WASSERTECHNIK — الكويت • 2019 — 2025">WTE WASSERTECHNIK — KUWAIT • 2019 — 2025</div>
       <h3 data-en="Running the Full IT Function of a Mega Project" data-ar="إدارة وظيفة تقنية المعلومات كاملة لمشروع ضخم">Running the Full IT Function of a Mega Project</h3>
-      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments." data-ar="امتلاك عمليات تقنية المعلومات واستراتيجية البنية التحتية وتقديم الخدمات لمشروع ضخم لمعالجة المياه — مع إبقاء الأنظمة متاحة وآمنة وقابلة للتوسع عبر البيئات المحلية والسحابية.">Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments.</p></div>
-      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors." data-ar="قيادة فريق تقني من أكثر من 10 أعضاء ووظيفة الخدمات المُدارة؛ وإدارة الخوادم والجدران النارية والافتراضية والنسخ الاحتياطي وMicrosoft 365 وAzure؛ وإدارة ميزانيات تفوق مليون دولار ومشتريات تفوق 500 ألف دولار عبر أكثر من 15 مورّداً.">Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors.</p></div>
-      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery." data-ar="خفض التأخير التشغيلي بنسبة 35% وتحسين زمن حل الحوادث بنسبة 50% وسجل تسليم مشاريع تقنية بالموعد بنسبة 95%.">Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery.</p></div>
+      <div class="m-row"><span class="m-k" data-en="CHALLENGE" data-ar="التحدي">CHALLENGE</span><p data-en="Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments." data-ar="امتلاك عمليات تقنية المعلومات واستراتيجية البنية التحتية وتقديم الخدمات لمشروع ضخم لمعالجة المياه — مع إبقاء الأنظمة متاحة وآمنة وقابلة للتوسع عبر البيئات المحلية والسحابية.">Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments.</p></div>
+      <div class="m-row"><span class="m-k" data-en="ACTION" data-ar="الإجراء">ACTION</span><p data-en="Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors." data-ar="قيادة فريق تقني من أكثر من 10 أعضاء ووظيفة الخدمات المُدارة؛ وإدارة الخوادم والجدران النارية والافتراضية والنسخ الاحتياطي وMicrosoft 365 وAzure؛ وإدارة ميزانيات تفوق مليون دولار ومشتريات تفوق 500 ألف دولار عبر أكثر من 15 مورّداً.">Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors.</p></div>
+      <div class="m-row m-result"><span class="m-k" data-en="RESULT" data-ar="النتيجة">RESULT</span><p data-en="Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery." data-ar="خفض التأخير التشغيلي بنسبة 35% وتحسين زمن حل الحوادث بنسبة 50% وسجل تسليم مشاريع تقنية بالموعد بنسبة 95%.">Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery.</p></div>
     </article>
     <article class="mission">
-      <div class="m-tag">INSIYABI IT — EPA KUWAIT • 2025 — PRESENT</div>
+      <div class="m-tag" data-en="INSIYABI IT — EPA KUWAIT • 2025 — PRESENT" data-ar="INSIYABI IT — الهيئة العامة للبيئة، الكويت • 2025 — حتى الآن">INSIYABI IT — EPA KUWAIT • 2025 — PRESENT</div>
       <h3 data-en="IT &amp; Telecom Delivery for a Government Authority" data-ar="تسليم مشاريع التقنية والاتصالات لجهة حكومية">IT &amp; Telecom Delivery for a Government Authority</h3>
-      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover." data-ar="تسليم مبادرات التقنية والاتصالات للهيئة العامة للبيئة — من تعريف النطاق حتى التنفيذ والتسليم التشغيلي.">Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover.</p></div>
-      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms." data-ar="تنسيق الفرق التقنية وأصحاب المصلحة لدى العميل عبر المراحل والمخاطر والاعتماديات، وتقديم استشارات أولى للبنية التحتية الهجينة وAzure وVMware والشبكات المؤسسية ومنصات Alcatel OXE الصوتية.">Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms.</p></div>
-      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments." data-ar="تسليم المبادرات إلى التشغيل الفعلي مع الحفاظ على الجودة واستمرارية الخدمة والجاهزية التشغيلية عبر بيئات تقنية واتصالات معقدة.">Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments.</p></div>
+      <div class="m-row"><span class="m-k" data-en="CHALLENGE" data-ar="التحدي">CHALLENGE</span><p data-en="Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover." data-ar="تسليم مبادرات التقنية والاتصالات للهيئة العامة للبيئة — من تعريف النطاق حتى التنفيذ والتسليم التشغيلي.">Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover.</p></div>
+      <div class="m-row"><span class="m-k" data-en="ACTION" data-ar="الإجراء">ACTION</span><p data-en="Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms." data-ar="تنسيق الفرق التقنية وأصحاب المصلحة لدى العميل عبر المراحل والمخاطر والاعتماديات، وتقديم استشارات أولى للبنية التحتية الهجينة وAzure وVMware والشبكات المؤسسية ومنصات Alcatel OXE الصوتية.">Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms.</p></div>
+      <div class="m-row m-result"><span class="m-k" data-en="RESULT" data-ar="النتيجة">RESULT</span><p data-en="Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments." data-ar="تسليم المبادرات إلى التشغيل الفعلي مع الحفاظ على الجودة واستمرارية الخدمة والجاهزية التشغيلية عبر بيئات تقنية واتصالات معقدة.">Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments.</p></div>
     </article>
     <article class="mission">
-      <div class="m-tag">AL-DIYAR UNITED — KPC PROJECT • 2012 — 2016</div>
+      <div class="m-tag" data-en="AL-DIYAR UNITED — KPC PROJECT • 2012 — 2016" data-ar="AL-DIYAR UNITED — مشروع KPC • 2012 — 2016">AL-DIYAR UNITED — KPC PROJECT • 2012 — 2016</div>
       <h3 data-en="Enterprise Support at Oil &amp; Gas Scale" data-ar="دعم مؤسسي بحجم قطاع النفط والغاز">Enterprise Support at Oil &amp; Gas Scale</h3>
-      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment." data-ar="دعم بنية Windows التحتية لأكثر من 3,000 مستخدم داخل بيئة مشروع مؤسسي ضخم في قطاع النفط والغاز.">Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment.</p></div>
-      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services." data-ar="تقديم دعم تقني عالي الحجم من المستويين الثاني والثالث عبر BMC Remedy في مجالات الحوسبة للمستخدمين وإدارة الوصول والبريد الإلكتروني وخدمات تقنية الأعمال.">Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services.</p></div>
-      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="150+ tickets resolved weekly across the KPC project environment." data-ar="حل أكثر من 150 تذكرة أسبوعياً عبر بيئة مشروع مؤسسة البترول الكويتية.">150+ tickets resolved weekly across the KPC project environment.</p></div>
+      <div class="m-row"><span class="m-k" data-en="CHALLENGE" data-ar="التحدي">CHALLENGE</span><p data-en="Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment." data-ar="دعم بنية Windows التحتية لأكثر من 3,000 مستخدم داخل بيئة مشروع مؤسسي ضخم في قطاع النفط والغاز.">Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment.</p></div>
+      <div class="m-row"><span class="m-k" data-en="ACTION" data-ar="الإجراء">ACTION</span><p data-en="Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services." data-ar="تقديم دعم تقني عالي الحجم من المستويين الثاني والثالث عبر BMC Remedy في مجالات الحوسبة للمستخدمين وإدارة الوصول والبريد الإلكتروني وخدمات تقنية الأعمال.">Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services.</p></div>
+      <div class="m-row m-result"><span class="m-k" data-en="RESULT" data-ar="النتيجة">RESULT</span><p data-en="150+ tickets resolved weekly across the KPC project environment." data-ar="حل أكثر من 150 تذكرة أسبوعياً عبر بيئة مشروع مؤسسة البترول الكويتية.">150+ tickets resolved weekly across the KPC project environment.</p></div>
     </article>
   </div>
 </section>
 
 <!-- TECH -->
 <section id="tech" class="reveal">
-  <div class="sec-tag">// TECHNICAL_DEPTH</div>
+  <div class="sec-tag" data-en="// TECHNICAL_DEPTH" data-ar="// العمق التقني">// TECHNICAL_DEPTH</div>
   <h2 class="sec-title" data-en='A Manager Who <span>Speaks Tech</span>' data-ar='مدير <span>يتقن التقنية</span>'>A Manager Who <span>Speaks Tech</span></h2>
   <p class="sec-sub" data-en="I don't just manage technology — I've built and run it myself." data-ar="لا أدير التقنية فقط — بنيتها وشغّلتها بنفسي.">I don't just manage technology — I've built and run it myself.</p>
   <div class="tech-grid">
-    <div class="tech-cat"><h4>☁️ Cloud & Identity</h4><span>Azure</span><span>Microsoft 365</span><span>Entra ID</span><span>Hybrid Cloud</span><span>OCI</span></div>
-    <div class="tech-cat"><h4>🖥️ Systems & Virtualization</h4><span>Windows Server 08–25</span><span>Active Directory</span><span>VMware</span><span>Hyper-V</span><span>Proxmox</span><span>SQL Server</span></div>
-    <div class="tech-cat"><h4>🛡️ Security & Network</h4><span>FortiGate</span><span>WatchGuard</span><span>pfSense</span><span>VLAN / VPN</span><span>Endpoint Security</span></div>
-    <div class="tech-cat"><h4>💾 Data Protection</h4><span>Veeam B&R</span><span>SAN / NAS / vSAN</span><span>DR & BC</span></div>
-    <div class="tech-cat"><h4>📞 Telecom & Voice</h4><span>Alcatel OXE</span><span>ALE SBC</span><span>SIP / VoIP</span><span>PBX</span></div>
-    <div class="tech-cat"><h4>⚡ ERP & Automation</h4><span>Dynamics 365</span><span>Power Platform</span><span>API Integration</span><span>Odoo</span><span>BMC Remedy</span></div>
+    <div class="tech-cat"><h4 data-en="☁️ Cloud &amp; Identity" data-ar="☁️ السحابة والهوية">☁️ Cloud & Identity</h4><span>Azure</span><span>Microsoft 365</span><span>Entra ID</span><span data-en="Hybrid Cloud" data-ar="سحابة هجينة">Hybrid Cloud</span><span>OCI</span></div>
+    <div class="tech-cat"><h4 data-en="🖥️ Systems &amp; Virtualization" data-ar="🖥️ الأنظمة والافتراضية">🖥️ Systems & Virtualization</h4><span>Windows Server 08–25</span><span>Active Directory</span><span>VMware</span><span>Hyper-V</span><span>Proxmox</span><span>SQL Server</span></div>
+    <div class="tech-cat"><h4 data-en="🛡️ Security &amp; Network" data-ar="🛡️ الأمن والشبكات">🛡️ Security & Network</h4><span>FortiGate</span><span>WatchGuard</span><span>pfSense</span><span>VLAN / VPN</span><span data-en="Endpoint Security" data-ar="أمن النقاط الطرفية">Endpoint Security</span></div>
+    <div class="tech-cat"><h4 data-en="💾 Data Protection" data-ar="💾 حماية البيانات">💾 Data Protection</h4><span>Veeam B&R</span><span>SAN / NAS / vSAN</span><span data-en="DR &amp; BC" data-ar="التعافي واستمرارية الأعمال">DR & BC</span></div>
+    <div class="tech-cat"><h4 data-en="📞 Telecom &amp; Voice" data-ar="📞 الاتصالات والصوت">📞 Telecom & Voice</h4><span>Alcatel OXE</span><span>ALE SBC</span><span>SIP / VoIP</span><span>PBX</span></div>
+    <div class="tech-cat"><h4 data-en="⚡ ERP &amp; Automation" data-ar="⚡ ERP والأتمتة">⚡ ERP & Automation</h4><span>Dynamics 365</span><span>Power Platform</span><span data-en="API Integration" data-ar="تكامل الواجهات البرمجية">API Integration</span><span>Odoo</span><span>BMC Remedy</span></div>
   </div>
 </section>
 
 <!-- EXPERTISE MAP -->
 <section id="expertise" class="reveal">
-  <div class="sec-tag">// EXPERTISE_MAP</div>
+  <div class="sec-tag" data-en="// EXPERTISE_MAP" data-ar="// خريطة الخبرات">// EXPERTISE_MAP</div>
   <h2 class="sec-title" data-en='Expertise <span>Map</span>' data-ar='خريطة <span>الخبرات</span>'>Expertise <span>Map</span></h2>
   <p class="sec-sub" data-en="Expand any domain for its tools, tenure and a signature result." data-ar="وسّع أي مجال لعرض أدواته وخبرته ونتيجة مميزة له.">Expand any domain for its tools, tenure and a signature result.</p>
   <div class="xmap">
     <div class="xdom open">
       <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="true" aria-controls="xp1"><span data-en="Leadership &amp; Project Delivery" data-ar="القيادة وتسليم المشاريع">Leadership &amp; Project Delivery</span><span class="xdom-ico">+</span></button></h3>
       <div class="xdom-panel" id="xp1" role="region">
-        <div class="xdom-tools"><span>PMP®</span><span>ITIL</span><span>Agile / Scrum</span><span>BMC Remedy</span><span>KPI Management</span><span>SLA Governance</span><span>Vendor Management</span><span>Budget Planning</span><span>Operational Handover</span></div>
-        <div class="xdom-meta">PMP® CERTIFIED — 2026 • ITIL FOUNDATION</div>
+        <div class="xdom-tools"><span>PMP®</span><span>ITIL</span><span>Agile / Scrum</span><span>BMC Remedy</span><span data-en="KPI Management" data-ar="إدارة مؤشرات الأداء">KPI Management</span><span data-en="SLA Governance" data-ar="حوكمة اتفاقيات الخدمة">SLA Governance</span><span data-en="Vendor Management" data-ar="إدارة الموردين">Vendor Management</span><span data-en="Budget Planning" data-ar="تخطيط الميزانية">Budget Planning</span><span data-en="Operational Handover" data-ar="التسليم التشغيلي">Operational Handover</span></div>
+        <div class="xdom-meta" data-en="PMP® CERTIFIED — 2026 • ITIL FOUNDATION" data-ar="معتمد PMP® — 2026 • أساسيات ITIL">PMP® CERTIFIED — 2026 • ITIL FOUNDATION</div>
         <p class="xdom-win"><b>★</b> <span data-en="Led a 10+ member IT team and built relationships with 15+ vendors and stakeholders, improving SLA compliance and service coordination." data-ar="قيادة فريق تقني من أكثر من 10 أعضاء وبناء علاقات مع أكثر من 15 مورّداً وصاحب مصلحة، ما حسّن الالتزام باتفاقيات الخدمة وتنسيق الخدمات.">Led a 10+ member IT team and built relationships with 15+ vendors and stakeholders, improving SLA compliance and service coordination.</span></p>
       </div>
     </div>
@@ -686,23 +712,23 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
       <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp2"><span data-en="Infrastructure &amp; Systems" data-ar="البنية التحتية والأنظمة">Infrastructure &amp; Systems</span><span class="xdom-ico">+</span></button></h3>
       <div class="xdom-panel" id="xp2" role="region" hidden>
         <div class="xdom-tools"><span>Windows Server 2008–2025</span><span>Active Directory</span><span>DNS / DHCP</span><span>Group Policy</span><span>IIS</span><span>SQL Server</span><span>VMware vSphere / vCenter</span><span>Hyper-V</span><span>Proxmox VE</span><span>SAN / NAS / vSAN</span></div>
-        <div class="xdom-meta">CORE PRACTICE — 2012 — PRESENT</div>
+        <div class="xdom-meta" data-en="CORE PRACTICE — 2012 — PRESENT" data-ar="ممارسة أساسية — 2012 — حتى الآن">CORE PRACTICE — 2012 — PRESENT</div>
         <p class="xdom-win"><b>★</b> <span data-en="Directed the administration and lifecycle of enterprise infrastructure at WTE — servers, firewalls, virtualization, backup and replication across on-premises and cloud." data-ar="توجيه إدارة ودورة حياة البنية التحتية المؤسسية في WTE — الخوادم والجدران النارية والافتراضية والنسخ الاحتياطي والنسخ المتماثل عبر البيئات المحلية والسحابية.">Directed the administration and lifecycle of enterprise infrastructure at WTE — servers, firewalls, virtualization, backup and replication across on-premises and cloud.</span></p>
       </div>
     </div>
     <div class="xdom">
       <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp3"><span data-en="Cloud &amp; Microsoft 365" data-ar="السحابة وMicrosoft 365">Cloud &amp; Microsoft 365</span><span class="xdom-ico">+</span></button></h3>
       <div class="xdom-panel" id="xp3" role="region" hidden>
-        <div class="xdom-tools"><span>Microsoft Azure</span><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Hybrid Cloud</span><span>Google Workspace</span><span>Oracle Cloud (OCI)</span><span>Dynamics 365</span><span>Power Platform</span></div>
-        <div class="xdom-meta">AZURE ADMINISTRATOR CERTIFIED — 2022 • M365 SINCE 2016</div>
+        <div class="xdom-tools"><span>Microsoft Azure</span><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span data-en="Hybrid Cloud" data-ar="سحابة هجينة">Hybrid Cloud</span><span>Google Workspace</span><span>Oracle Cloud (OCI)</span><span>Dynamics 365</span><span>Power Platform</span></div>
+        <div class="xdom-meta" data-en="AZURE ADMINISTRATOR CERTIFIED — 2022 • M365 SINCE 2016" data-ar="مسؤول Azure معتمد — 2022 • M365 منذ 2016">AZURE ADMINISTRATOR CERTIFIED — 2022 • M365 SINCE 2016</div>
         <p class="xdom-win"><b>★</b> <span data-en="Improved Dynamics 365 ERP processes with the business and delivered API-driven Power Platform portals, reducing manual workflows." data-ar="تحسين عمليات Dynamics 365 ERP مع فرق الأعمال وتسليم بوابات مدفوعة بالواجهات البرمجية عبر Power Platform، ما قلّص سير العمل اليدوي.">Improved Dynamics 365 ERP processes with the business and delivered API-driven Power Platform portals, reducing manual workflows.</span></p>
       </div>
     </div>
     <div class="xdom">
       <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp4"><span data-en="Security &amp; Networking" data-ar="الأمن والشبكات">Security &amp; Networking</span><span class="xdom-ico">+</span></button></h3>
       <div class="xdom-panel" id="xp4" role="region" hidden>
-        <div class="xdom-tools"><span>FortiGate</span><span>WatchGuard</span><span>pfSense</span><span>Firewalls</span><span>Switches &amp; Routers</span><span>VLAN / VPN</span><span>Trend Micro</span><span>ESET</span><span>Endpoint Security</span></div>
-        <div class="xdom-meta">ENTERPRISE SECURITY STACK — 2016 — PRESENT</div>
+        <div class="xdom-tools"><span>FortiGate</span><span>WatchGuard</span><span>pfSense</span><span data-en="Firewalls" data-ar="الجدران النارية">Firewalls</span><span data-en="Switches &amp; Routers" data-ar="المبدّلات والموجهات">Switches &amp; Routers</span><span>VLAN / VPN</span><span>Trend Micro</span><span>ESET</span><span data-en="Endpoint Security" data-ar="أمن النقاط الطرفية">Endpoint Security</span></div>
+        <div class="xdom-meta" data-en="ENTERPRISE SECURITY STACK — 2016 — PRESENT" data-ar="منظومة أمن مؤسسية — 2016 — حتى الآن">ENTERPRISE SECURITY STACK — 2016 — PRESENT</div>
         <p class="xdom-win"><b>★</b> <span data-en="Managed network and security technologies at B. Online — FortiGate, WatchGuard, pfSense, firewalls, switches, PBX, VoIP and endpoint platforms." data-ar="إدارة تقنيات الشبكات والأمن في B. Online — FortiGate وWatchGuard وpfSense والجدران النارية والمبدّلات وPBX وVoIP ومنصات الحماية الطرفية.">Managed network and security technologies at B. Online — FortiGate, WatchGuard, pfSense, firewalls, switches, PBX, VoIP and endpoint platforms.</span></p>
       </div>
     </div>
@@ -711,27 +737,27 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
 
 <!-- CERTS -->
 <section id="certs" class="reveal">
-  <div class="sec-tag">// CREDENTIALS_VAULT</div>
+  <div class="sec-tag" data-en="// CREDENTIALS_VAULT" data-ar="// خزنة الشهادات">// CREDENTIALS_VAULT</div>
   <h2 class="sec-title" data-en='Certification <span>Vault</span>' data-ar='خزنة <span>الشهادات</span>'>Certification <span>Vault</span></h2>
   <p class="sec-sub" data-en="Click any certificate to view the original document." data-ar="اضغط على أي شهادة لعرض المستند الأصلي.">Click any certificate to view the original document.</p>
   <div class="certs">
-    <div class="cert" onclick="openLb('certs/pmp.jpg','PMP — Project Management Professional')"><div class="cert-logo"><span class="cert-badge b-pmi" role="img" aria-label="PMI">PMI</span></div><div><div class="n">PMP — Project Management Professional</div><div class="y">PMI ✓ Certified</div><a class="verify" href="https://www.pmi.org/certifications/certification-resources/registry" target="_blank" rel="noopener" onclick="event.stopPropagation()">Verify at PMI ↗</a></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/azure-admin.jpg','Microsoft Azure Administrator')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">Microsoft Azure Administrator</div><div class="y">Microsoft — 2022</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/azure-fund.jpg','Microsoft Azure Fundamentals')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">Microsoft Azure Fundamentals</div><div class="y">Microsoft — 2021</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/oci.jpg','Oracle Cloud Infrastructure')"><div class="cert-logo"><span class="cert-badge b-oracle" role="img" aria-label="Oracle">ORACLE</span></div><div><div class="n">Oracle Cloud Infrastructure</div><div class="y">Oracle — 2022</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/scrum.jpg','Scrum Fundamentals Certified')"><div class="cert-logo"><span class="cert-badge b-scrum" role="img" aria-label="SCRUMstudy">SCRUM</span></div><div><div class="n">Scrum Fundamentals Certified</div><div class="y">2024</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/sixsigma.jpg','Six Sigma Yellow Belt')"><div class="cert-logo"><span class="cert-badge b-six" role="img" aria-label="6SigmaStudy">6σ</span></div><div><div class="n">Six Sigma Yellow Belt</div><div class="y">2024</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/odoo.jpg','Odoo Functional Certification')"><div class="cert-logo"><img src="https://cdn.simpleicons.org/odoo/white" alt="Odoo" width="26" height="26" loading="lazy"></div><div><div class="n">Odoo Functional Certification</div><div class="y">2024</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/mcse-cert.jpg','MCSE — Microsoft Certified Solutions Expert')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCSE</div><div class="y">Microsoft — 2014</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/mcsa-cert.jpg','MCSA — Microsoft Certified Solutions Associate')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCSA</div><div class="y">Microsoft — 2014</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/mcp-cert.jpg','MCP — Microsoft Certified Professional')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCP</div><div class="y">Microsoft — 2014</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/itil.jpg','ITIL Foundation v3')"><div class="cert-logo"><span class="cert-badge b-itil" role="img" aria-label="ITIL">ITIL</span></div><div><div class="n">ITIL Foundation v3</div><div class="y">2014</div></div><span class="view">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/pmp.jpg','PMP — Project Management Professional')"><div class="cert-logo"><span class="cert-badge b-pmi" role="img" aria-label="PMI">PMI</span></div><div><div class="n">PMP — Project Management Professional</div><div class="y" data-en="PMI ✓ Certified" data-ar="PMI ✓ معتمد">PMI ✓ Certified</div><a class="verify" href="https://www.pmi.org/certifications/certification-resources/registry" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-en="Verify at PMI ↗" data-ar="التحقق عبر PMI ↗">Verify at PMI ↗</a></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/azure-admin.jpg','Microsoft Azure Administrator')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">Microsoft Azure Administrator</div><div class="y">Microsoft — 2022</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/azure-fund.jpg','Microsoft Azure Fundamentals')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">Microsoft Azure Fundamentals</div><div class="y">Microsoft — 2021</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/oci.jpg','Oracle Cloud Infrastructure')"><div class="cert-logo"><span class="cert-badge b-oracle" role="img" aria-label="Oracle">ORACLE</span></div><div><div class="n">Oracle Cloud Infrastructure</div><div class="y">Oracle — 2022</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/scrum.jpg','Scrum Fundamentals Certified')"><div class="cert-logo"><span class="cert-badge b-scrum" role="img" aria-label="SCRUMstudy">SCRUM</span></div><div><div class="n">Scrum Fundamentals Certified</div><div class="y">2024</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/sixsigma.jpg','Six Sigma Yellow Belt')"><div class="cert-logo"><span class="cert-badge b-six" role="img" aria-label="6SigmaStudy">6σ</span></div><div><div class="n">Six Sigma Yellow Belt</div><div class="y">2024</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/odoo.jpg','Odoo Functional Certification')"><div class="cert-logo"><img class="odoo-logo" src="certs/odoo-logo.png" alt="Odoo" loading="lazy"></div><div><div class="n">Odoo Functional Certification</div><div class="y">2024</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/mcse-cert.jpg','MCSE — Microsoft Certified Solutions Expert')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCSE</div><div class="y">Microsoft — 2014</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/mcsa-cert.jpg','MCSA — Microsoft Certified Solutions Associate')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCSA</div><div class="y">Microsoft — 2014</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/mcp-cert.jpg','MCP — Microsoft Certified Professional')"><div class="cert-logo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Microsoft"><rect x="1.5" y="1.5" width="10" height="10" fill="#F25022"/><rect x="12.5" y="1.5" width="10" height="10" fill="#7FBA00"/><rect x="1.5" y="12.5" width="10" height="10" fill="#00A4EF"/><rect x="12.5" y="12.5" width="10" height="10" fill="#FFB900"/></svg></div><div><div class="n">MCP</div><div class="y">Microsoft — 2014</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/itil.jpg','ITIL Foundation v3')"><div class="cert-logo"><span class="cert-badge b-itil" role="img" aria-label="ITIL">ITIL</span></div><div><div class="n">ITIL Foundation v3</div><div class="y">2014</div></div><span class="view" data-en="[ VIEW ]" data-ar="[ عرض ]">[ VIEW ]</span></div>
   </div>
 </section>
 
 <!-- CV -->
 <section id="cv" class="reveal">
-  <div class="sec-tag">// EXECUTIVE_PROFILE_DOWNLOAD</div>
+  <div class="sec-tag" data-en="// EXECUTIVE_PROFILE_DOWNLOAD" data-ar="// تحميل الملف التنفيذي">// EXECUTIVE_PROFILE_DOWNLOAD</div>
   <h2 class="sec-title" data-en='Executive <span>Profile</span>' data-ar='الملف <span>التنفيذي</span>'>Executive <span>Profile</span></h2>
   <p class="sec-sub" data-en="A focused IT Manager profile — leadership, strategy, budgets and digital transformation." data-ar="ملف مركز لمدير تكنولوجيا المعلومات — قيادة واستراتيجية وميزانيات وتحول رقمي.">A focused IT Manager profile — leadership, strategy, budgets and digital transformation.</p>
   <div class="cv-main">
@@ -739,7 +765,7 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
     <h4 data-en="Maher Hammad — IT Manager" data-ar="ماهر حمّاد — مدير تكنولوجيا المعلومات">Maher Hammad — IT Manager</h4>
     <p data-en="14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation."
        data-ar="+14 عاماً في القيادة التقنية المؤسسية • حاصل على PMP® • إدارة ميزانيات تفوق مليون دولار • قيادة أكثر من 10 محترفين • سحابة وبنية تحتية وERP وحوكمة وتحول رقمي.">14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation.</p>
-    <a class="btn btn-gold" href="Maher-Hammad-IT-Manager.pdf" download data-en="⬇ Download IT Manager CV" data-ar="⬇ تحميل السيرة الذاتية">⬇ Download IT Manager CV</a>
+    <a class="btn btn-gold" href="Maher-Hammad-IT-Manager.pdf" download data-cv="IT Manager CV" data-en="⬇ Download IT Manager CV" data-ar="⬇ تحميل السيرة الذاتية">⬇ Download IT Manager CV</a>
   </div>
 </section>
 
@@ -750,16 +776,26 @@ html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
     <p style="color:var(--muted);max-width:560px;margin:10px auto 0;font-size:.9rem;line-height:1.7"
        data-en="Based in Kuwait — Transferable Visa (18). Open to IT leadership opportunities across the GCC, Jordan & worldwide."
        data-ar="مقيم في الكويت — إقامة قابلة للتحويل (18). متاح لفرص القيادة التقنية في الخليج والأردن والعالم.">Based in Kuwait — Transferable Visa (18). Open to IT leadership opportunities across the GCC, Jordan & worldwide.</p>
+
+    <form id="cform" class="cform" novalidate>
+      <div class="cf-row">
+        <div class="cf-field"><label for="cfName" data-en="Your name *" data-ar="الاسم *">Your name *</label><input id="cfName" name="name" type="text" required maxlength="120" autocomplete="name" placeholder="e.g. Sarah Ahmed" data-ph-en="e.g. Sarah Ahmed" data-ph-ar="مثال: سارة أحمد"></div>
+        <div class="cf-field"><label for="cfEmail" data-en="Your email *" data-ar="بريدك الإلكتروني *">Your email *</label><input id="cfEmail" name="email" type="email" required maxlength="160" autocomplete="email" placeholder="you@company.com" data-ph-en="you@company.com" data-ph-ar="you@company.com"></div>
+      </div>
+      <div class="cf-field"><label for="cfCompany" data-en="Company (optional)" data-ar="الشركة (اختياري)">Company (optional)</label><input id="cfCompany" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name" data-ph-en="Company name" data-ph-ar="اسم الشركة"></div>
+      <div class="cf-field"><label for="cfMsg" data-en="Your message *" data-ar="رسالتك *">Your message *</label><textarea id="cfMsg" name="message" required maxlength="3000" placeholder="Write your message..." data-ph-en="Write your message..." data-ph-ar="اكتب رسالتك هنا..."></textarea></div>
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-gold cf-send" type="submit" data-en="Send message" data-ar="إرسال الرسالة">Send message</button>
+      <p class="form-msg" id="cfStatus" role="status" aria-live="polite"></p>
+    </form>
     <div class="contact-links">
-      <a class="btn btn-gold" href="mailto:Maher-Hammad@hotmail.com">📧 Email</a>
-      <a class="btn btn-ghost" href="https://wa.me/96550384844" target="_blank">💬 WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+96550384844">📞 +965 5038 4844</a>
-      <a class="btn btn-ghost" href="https://kw.linkedin.com/in/maher-hammad-4427a5a1" target="_blank">🔗 LinkedIn</a>
+      <button class="btn btn-gold" type="button" onclick="saveContact()">💾 <span data-en="Save my contact" data-ar="احفظ جهة اتصالي">Save my contact</span></button>
+      <a class="btn btn-ghost" href="https://kw.linkedin.com/in/maher-hammad-4427a5a1" target="_blank" rel="noopener">🔗 LinkedIn</a>
     </div>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> MAHER_HAMMAD // IT_MANAGER • PMP® • ENTERPRISE_TECHNOLOGY_LEADER</footer>
+<footer>© <span id="yr"></span> <span data-en="MAHER_HAMMAD // IT_MANAGER • PMP® • ENTERPRISE_TECHNOLOGY_LEADER" data-ar="ماهر حمّاد // مدير تكنولوجيا المعلومات • PMP® • قائد تكنولوجيا المؤسسات">MAHER_HAMMAD // IT_MANAGER • PMP® • ENTERPRISE_TECHNOLOGY_LEADER</span></footer>
 
 <button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
@@ -804,11 +840,19 @@ function typeLoop(){const roles=lang==='en'?rolesEN:rolesAR;const w=roles[ri%rol
 
 /* LANG */
 let lang='en';
-function toggleLang(){lang=lang==='en'?'ar':'en';
+try{lang=localStorage.getItem('pf-lang')||'en';}catch(e){}
+const PAGE_TITLES={en:"Maher Hammad | IT Manager • PMP® • Kuwait",ar:"ماهر حمّاد | مدير تكنولوجيا المعلومات • PMP® • الكويت"};
+function applyLang(){
  document.documentElement.lang=lang;
  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English';
- document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang];});}
+ document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang];});
+ document.querySelectorAll('[data-ph-en]').forEach(el=>{el.placeholder=lang==='ar'?el.getAttribute('data-ph-ar'):el.getAttribute('data-ph-en');});
+ document.title=PAGE_TITLES[lang];
+ const g=document.querySelector('.glitch');if(g)g.setAttribute('data-text',lang==='ar'?'ماهر حمّاد':'Maher Hammad');
+ const tt=document.getElementById('toTop');if(tt)tt.title=lang==='ar'?'العودة للأعلى':'Back to top';}
+function toggleLang(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('pf-lang',lang);}catch(e){}applyLang();}
+if(lang==='ar')applyLang();
 
 /* LIGHTBOX */
 function openLb(src,title){
@@ -1040,6 +1084,63 @@ if(hero&&!reduce&&fine){
       .then(send);
   } catch (e) { /* fail silently */ }
   setTimeout(send, 4000);
+})();
+</script>
+
+<script>
+/* ROUND 5: CV-DOWNLOAD ALERTS + VCARD + CONTACT FORM */
+(function(){
+"use strict";
+var WORKER_URL="https://portfolio-alerts.maher-hammad.workers.dev";
+var PAGE_URL="https://maher-hammad.github.io/my-portfolio/";
+var VCARD_TITLE="IT Manager";
+function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
+var ua=navigator.userAgent||"";
+function deviceType(){if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return "Tablet";if(/Mobi|iPhone|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(ua))return "Mobile";return "Desktop";}
+function osName(){if(/Windows NT/i.test(ua))return "Windows";if(/iPhone|iPad|iPod/i.test(ua))return "iOS";if(/Android/i.test(ua))return "Android";if(/Mac OS X/i.test(ua))return "macOS";if(/Linux/i.test(ua))return "Linux";return "Unknown";}
+function browserName(){if(/Edg\//i.test(ua))return "Edge";if(/OPR\/|Opera/i.test(ua))return "Opera";if(/Firefox\//i.test(ua))return "Firefox";if(/Chrome\//i.test(ua))return "Chrome";if(/Safari\//i.test(ua))return "Safari";return "Unknown";}
+var V={page:location.href,referrer:document.referrer||"(direct)",ip:"",country:"",city:"",region:"",isp:"",device:deviceType(),os:osName(),browser:browserName(),screen:(window.screen?screen.width+"x"+screen.height:""),language:navigator.language||"",localTime:new Date().toString(),timezone:(window.Intl&&Intl.DateTimeFormat().resolvedOptions().timeZone)||"",userAgent:ua};
+try{fetch("https://ipwho.is/").then(function(r){return r.json();}).then(function(j){if(j&&j.success!==false){V.ip=j.ip||"";V.country=j.country||"";V.city=j.city||"";V.region=j.region||"";V.isp=(j.connection&&(j.connection.org||j.connection.isp))||"";}}).catch(function(){});}catch(e){}
+function post(payload){try{return fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true});}catch(e){return Promise.reject(e);}}
+document.querySelectorAll('a[data-cv]').forEach(function(a){
+ a.addEventListener('click',function(){
+  var p={type:"cv_download",cv:a.getAttribute('data-cv')};
+  Object.keys(V).forEach(function(k){p[k]=V[k];});
+  post(p).catch(function(){});
+ });
+});
+window.saveContact=function(){
+ var lines=["BEGIN:VCARD","VERSION:3.0","N:Hammad;Maher;;;","FN:Maher Hammad","TITLE:"+VCARD_TITLE,"TEL;TYPE=CELL:+96550384844","EMAIL:Maher-Hammad@hotmail.com","URL:"+PAGE_URL,"ADR;TYPE=WORK:;;Kuwait City;;;Kuwait","END:VCARD"];
+ var blob=new Blob([lines.join("\r\n")],{type:"text/vcard;charset=utf-8"});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="Maher-Hammad.vcf";
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+};
+var form=document.getElementById('cform');
+if(form){
+ form.addEventListener('submit',function(ev){
+  ev.preventDefault();
+  var status=document.getElementById('cfStatus');
+  var btn=form.querySelector('.cf-send');
+  var ar=curLang()==='ar';
+  function val(n){var el=form.elements.namedItem(n);return el?el.value.trim():"";}
+  var payload={type:"contact",page:location.href,name:val('name'),email:val('email'),company:val('company'),message:val('message'),website:val('website')};
+  if(!payload.name||!payload.email||payload.email.indexOf('@')<1||!payload.message){
+   status.textContent=ar?"يرجى تعبئة الاسم وبريد إلكتروني صحيح والرسالة.":"Please add your name, a valid email and a message.";
+   status.className="form-msg err";return;
+  }
+  btn.disabled=true;
+  status.textContent=ar?"جارٍ الإرسال...":"Sending...";status.className="form-msg";
+  post(payload).then(function(r){
+   if(!r.ok)throw new Error('send failed');
+   status.textContent=ar?"تم إرسال رسالتك — شكراً لك، سأرد عليك قريباً.":"Message sent — thank you. I will get back to you soon.";
+   status.className="form-msg ok";form.reset();
+  }).catch(function(){
+   status.textContent=ar?"عذراً، تعذّر إرسال الرسالة. حاول مرة أخرى بعد قليل.":"Sorry, the message could not be sent. Please try again in a moment.";
+   status.className="form-msg err";
+  }).then(function(){btn.disabled=false;});
+ });
+}
 })();
 </script>
 </body>
