@@ -305,6 +305,155 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
  #toTop{transition:none}
 }
 
+/* ===== ROUND 3: AVAILABILITY + OPS STRIP + MISSIONS + EXPERTISE ===== */
+.avail-badge{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:8px 16px;border:1px solid rgba(61,220,132,.45);border-radius:999px;background:rgba(61,220,132,.08);color:var(--white);font-size:.78rem;font-weight:700;letter-spacing:.6px}
+.avail-dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--green);flex:none}
+.avail-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid rgba(61,220,132,.55);animation:pulseDot 2s ease-out infinite}
+@keyframes pulseDot{0%{transform:scale(.55);opacity:1}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+.quick-contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.qc-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(12,23,48,.55);color:var(--white);text-decoration:none;font-size:.8rem;font-weight:600;transition:.3s}
+.qc-btn:hover{border-color:var(--gold);background:rgba(212,175,55,.12);transform:translateY(-2px)}
+.ops-sec{padding-top:6px;padding-bottom:6px}
+.ops-panel{background:linear-gradient(180deg,rgba(12,23,48,.92),rgba(12,23,48,.6));border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:24px 28px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.ops-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;color:var(--green);font-size:.7rem;letter-spacing:2px;margin-bottom:18px}
+.ops-live{display:inline-flex;align-items:center;gap:9px;color:var(--muted)}
+.ops-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ops-cell{text-align:center;padding:6px 4px}
+.ops-num{font-family:'JetBrains Mono',monospace;font-size:2rem;font-weight:800;color:var(--gold);line-height:1.1}
+.ops-lbl{color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;margin-top:6px}
+.missions{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.mission{background:var(--navy2);border:1px solid rgba(212,175,55,.15);border-radius:14px;padding:26px;transition:border-color .3s,box-shadow .3s}
+.mission:hover{border-color:rgba(212,175,55,.45);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.m-tag{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:.66rem;letter-spacing:1.6px;margin-bottom:10px}
+.mission h3{color:var(--white);font-size:1.02rem;line-height:1.45;margin-bottom:6px}
+.m-row{margin-top:13px}
+.m-k{display:block;font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:2px;color:var(--green);margin-bottom:4px}
+.m-row p{color:var(--muted);font-size:.83rem;line-height:1.65}
+.m-result{border-top:1px dashed rgba(212,175,55,.3);padding-top:13px}
+.m-result .m-k{color:var(--gold)}
+.m-result p{color:var(--white);font-weight:600}
+.xmap{max-width:900px}
+.xdom{background:var(--navy2);border:1px solid rgba(212,175,55,.15);border-radius:12px;margin-bottom:12px;overflow:hidden;transition:border-color .3s}
+.xdom.open{border-color:rgba(212,175,55,.45)}
+.xdom-h{margin:0}
+.xdom-btn{width:100%;background:none;border:none;color:var(--white);font-family:inherit;font-weight:700;font-size:.98rem;text-align:left;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+html[dir="rtl"] .xdom-btn{text-align:right}
+.xdom-ico{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:1.15rem;line-height:1;transition:transform .3s;flex:none}
+.xdom.open .xdom-ico{transform:rotate(45deg)}
+.xdom-panel{padding:2px 20px 20px}
+.xdom-panel[hidden]{display:none}
+.xdom-tools span{display:inline-block;background:var(--navy3);font-size:.72rem;padding:5px 10px;border-radius:6px;margin:3px 2px}
+.xdom-meta{font-family:'JetBrains Mono',monospace;color:var(--goldL);font-size:.7rem;letter-spacing:1px;margin:12px 0 8px}
+.xdom-win{color:var(--text);font-size:.88rem;line-height:1.7}
+.xdom-win b{color:var(--gold)}
+.verify{display:inline-block;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:1px;color:var(--green);text-decoration:none}
+.verify:hover{text-decoration:underline}
+.reveal.on .mission,.reveal.on .xdom{animation:cardIn .7s ease both}
+.reveal.on .mission:nth-child(2){animation-delay:.08s}
+.reveal.on .mission:nth-child(3){animation-delay:.16s}
+.reveal.on .xdom:nth-child(2){animation-delay:.07s}
+.reveal.on .xdom:nth-child(3){animation-delay:.14s}
+.reveal.on .xdom:nth-child(4){animation-delay:.21s}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:768px){
+ .qc-btn{min-height:44px}
+ .xdom-btn{min-height:52px}
+ .ops-grid{grid-template-columns:repeat(2,1fr)}
+ .ops-panel{padding:20px 18px}
+ .ops-num{font-size:1.55rem}
+}
+@media (prefers-reduced-motion: reduce){
+ .avail-dot::after{animation:none}
+ .reveal.on .mission,.reveal.on .xdom{animation:none}
+}
+
+
+/* ===== ROUND 4: TIGHTER SPACING + SCROLL MOTION ===== */
+/* --- Spacing: denser sections, tighter headers, closer cards --- */
+section{padding:58px 5%}
+.sec-sub{margin-bottom:26px}
+.pillars{gap:16px}
+.dash{gap:16px}
+.tech-grid{gap:14px}
+.certs{gap:12px}
+.missions{gap:16px}
+.ops-grid{gap:16px}
+.t-item{margin-bottom:20px}
+.xdom{margin-bottom:10px}
+.counters{margin-top:44px}
+.cv-main{padding:38px}
+.contact-box{padding:42px 6%}
+@media(max-width:1024px){
+ section{padding:48px 5%}
+}
+@media(max-width:640px){
+ section{padding:42px 5%}
+ .sec-sub{margin-bottom:20px}
+ .pillars,.dash,.certs,.missions,.tech-grid,.ops-grid{gap:14px}
+ .t-item{margin-bottom:18px}
+ .counters{margin-top:32px}
+ .cv-main{padding:30px 20px}
+ .contact-box{padding:34px 6%}
+}
+
+/* --- Scroll motion: rise 32px + fade + hint of scale, ~0.7s ease-out --- */
+.reveal{transform:translateY(32px) scale(.99);transition:opacity .75s cubic-bezier(.22,.61,.21,1),transform .75s cubic-bezier(.22,.61,.21,1)}
+.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{transform:translateY(32px) scale(.98);transition:opacity .7s ease-out,transform .7s ease-out,border-color .3s ease,box-shadow .3s ease}
+/* Cascade: ~0.08s stagger per position, capped so the last card still lands inside the settled window */
+.reveal .pillar:nth-child(2),.reveal .kpi:nth-child(2),.reveal .tech-cat:nth-child(2),.reveal .cert:nth-child(2),.reveal .t-item:nth-child(2),.counters .counter:nth-child(2){transition-delay:.08s}
+.reveal .pillar:nth-child(3),.reveal .kpi:nth-child(3),.reveal .tech-cat:nth-child(3),.reveal .cert:nth-child(3),.reveal .t-item:nth-child(3),.counters .counter:nth-child(3){transition-delay:.16s}
+.reveal .pillar:nth-child(4),.reveal .kpi:nth-child(4),.reveal .tech-cat:nth-child(4),.reveal .cert:nth-child(4),.reveal .t-item:nth-child(4),.counters .counter:nth-child(4){transition-delay:.24s}
+.reveal .pillar:nth-child(5),.reveal .kpi:nth-child(5),.reveal .tech-cat:nth-child(5),.reveal .cert:nth-child(5),.reveal .t-item:nth-child(5),.counters .counter:nth-child(5){transition-delay:.32s}
+.reveal .pillar:nth-child(6),.reveal .kpi:nth-child(6),.reveal .tech-cat:nth-child(6),.reveal .cert:nth-child(6),.reveal .t-item:nth-child(6),.counters .counter:nth-child(6){transition-delay:.40s}
+.reveal .pillar:nth-child(7),.reveal .kpi:nth-child(7),.reveal .tech-cat:nth-child(7),.reveal .cert:nth-child(7),.reveal .t-item:nth-child(7),.counters .counter:nth-child(7){transition-delay:.48s}
+.reveal .pillar:nth-child(n+8),.reveal .kpi:nth-child(n+8),.reveal .tech-cat:nth-child(n+8),.reveal .cert:nth-child(n+8),.reveal .t-item:nth-child(n+8),.counters .counter:nth-child(n+8){transition-delay:.56s}
+
+/* --- Timeline: alternate side slide-in, mirrored for RTL --- */
+.reveal .t-item:nth-child(odd){transform:translateX(-38px)}
+.reveal .t-item:nth-child(even){transform:translateX(38px)}
+html[dir="rtl"] .reveal .t-item:nth-child(odd){transform:translateX(38px)}
+html[dir="rtl"] .reveal .t-item:nth-child(even){transform:translateX(-38px)}
+.reveal.on .t-item{transform:none}
+html[dir="rtl"] .reveal.on .t-item{transform:none}
+.reveal.on .t-item:hover{transform:translateX(6px)}
+html[dir="rtl"] .reveal.on .t-item:hover{transform:translateX(-6px)}
+
+/* --- Missions / expertise / ops entrances: upgraded cardIn (rise + scale) --- */
+@keyframes cardIn{from{opacity:0;transform:translateY(32px) scale(.98)}to{opacity:1;transform:none}}
+.reveal.on .mission:nth-child(2){animation-delay:.08s}
+.reveal.on .mission:nth-child(3){animation-delay:.16s}
+.reveal.on .xdom:nth-child(2){animation-delay:.08s}
+.reveal.on .xdom:nth-child(3){animation-delay:.16s}
+.reveal.on .xdom:nth-child(4){animation-delay:.24s}
+.reveal.on .ops-panel{animation:cardIn .7s ease-out both}
+.reveal.on .ops-cell{animation:cardIn .7s ease-out both}
+.reveal.on .ops-cell:nth-child(2){animation-delay:.08s}
+.reveal.on .ops-cell:nth-child(3){animation-delay:.16s}
+.reveal.on .ops-cell:nth-child(4){animation-delay:.24s}
+
+/* --- Certs: one-shot gold glow / border sweep on entry (shadow + border only) --- */
+.reveal.on .cert{animation:certGlow 1.15s ease-out backwards}
+.reveal.on .cert:nth-child(2){animation-delay:.08s}
+.reveal.on .cert:nth-child(3){animation-delay:.16s}
+.reveal.on .cert:nth-child(4){animation-delay:.24s}
+.reveal.on .cert:nth-child(5){animation-delay:.32s}
+.reveal.on .cert:nth-child(6){animation-delay:.40s}
+.reveal.on .cert:nth-child(7){animation-delay:.48s}
+.reveal.on .cert:nth-child(n+8){animation-delay:.56s}
+@keyframes certGlow{0%{border-color:rgba(212,175,55,.15);box-shadow:0 0 0 rgba(212,175,55,0)}35%{border-color:var(--gold);box-shadow:0 0 26px rgba(212,175,55,.28)}100%{border-color:rgba(212,175,55,.15);box-shadow:0 0 0 rgba(212,175,55,0)}}
+
+/* --- Hero glow parallax (decorative layer only; JS drives --py) --- */
+.hero::before{transform:translate3d(0,var(--py,0px),0)}
+
+/* Reduced motion: neutralize every Round-4 motion state */
+@media (prefers-reduced-motion: reduce){
+ .reveal{transform:none}
+ .reveal,.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{transition:none}
+ .reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{transform:none}
+ .reveal .t-item:nth-child(odd),.reveal .t-item:nth-child(even),html[dir="rtl"] .reveal .t-item:nth-child(odd),html[dir="rtl"] .reveal .t-item:nth-child(even){transform:none}
+ .reveal.on .cert,.reveal.on .ops-panel,.reveal.on .ops-cell{animation:none}
+ .hero::before{transform:none}
+}
 </style>
 <noscript><style>.reveal,.reveal .pillar,.reveal .kpi,.reveal .tech-cat,.reveal .cert,.reveal .t-item,.counters .counter{opacity:1!important;transform:none!important}#toTop{display:none!important}</style></noscript>
 </head>
@@ -343,18 +492,23 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
 <header class="hero">
   <canvas id="matrix"></canvas>
   <div style="width:100%;position:relative;z-index:2">
-  <div class="switcher"><span class="sw-lbl">// PORTFOLIOS:</span><a href="index.html" class="act">IT Manager</a><a href="systems-administrator.html">Systems Administrator</a><a href="project-manager.html">Project Manager</a></div>
   <div class="hero-in">
     <div class="hero-txt">
       <div class="hud" data-en="[ SYSTEM ONLINE ] LOCATION: <b>KUWAIT</b> • OPEN TO: <b>GCC / JORDAN / GLOBAL</b>" data-ar="[ النظام متصل ] الموقع: <b>الكويت</b> • متاح: <b>الخليج / الأردن / العالم</b>">[ SYSTEM ONLINE ] LOCATION: <b>KUWAIT</b> • OPEN TO: <b>GCC / JORDAN / GLOBAL</b></div>
       <h1 class="glitch" data-text="Maher Hammad" data-en='Maher <span class="g">Hammad</span>' data-ar='ماهر <span class="g">حمّاد</span>'>Maher <span class="g">Hammad</span></h1>
       <div class="role-line" data-en="IT MANAGER • PMP®" data-ar="مدير تكنولوجيا المعلومات • PMP®">IT MANAGER • PMP®</div>
+            <div class="avail-badge"><span class="avail-dot"></span><span data-en="Available for New Opportunities" data-ar="متاح لفرص جديدة">Available for New Opportunities</span></div>
       <span id="typed"></span>
       <p class="tag" data-en="14+ years leading enterprise technology — strategy, teams, budgets and digital transformation — across oil & gas, ISP, government and mega water-treatment projects."
          data-ar="أكثر من 14 عاماً في قيادة التكنولوجيا المؤسسية — استراتيجية وفرق وميزانيات وتحول رقمي — عبر النفط والغاز والاتصالات والقطاع الحكومي والمشاريع الضخمة.">14+ years leading enterprise technology — strategy, teams, budgets and digital transformation — across oil & gas, ISP, government and mega water-treatment projects.</p>
       <div class="cta-row">
         <a href="#cv" class="btn btn-gold" data-en="⬇ Download CV" data-ar="⬇ تحميل السيرة">⬇ Download CV</a>
         <a href="#contact" class="btn btn-ghost" data-en="Initiate Contact" data-ar="ابدأ التواصل">Initiate Contact</a>
+      </div>
+      <div class="quick-contact">
+        <a class="qc-btn" href="tel:+96550384844">📞 <span data-en="Call" data-ar="اتصال">Call</span></a>
+        <a class="qc-btn" href="https://wa.me/96550384844" target="_blank" rel="noopener">💬 <span data-en="WhatsApp" data-ar="واتساب">WhatsApp</span></a>
+        <a class="qc-btn" href="mailto:Maher-Hammad@hotmail.com">📧 <span data-en="Email" data-ar="البريد الإلكتروني">Email</span></a>
       </div>
     </div>
     <div class="hero-img">
@@ -373,6 +527,19 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
   </div>
   </div>
 </header>
+
+<!-- OPS STRIP -->
+<section id="ops" class="reveal ops-sec">
+  <div class="ops-panel ops-strip">
+    <div class="ops-head"><span>// OPERATIONS_METRICS</span><span class="ops-live"><span class="avail-dot"></span>LIVE</span></div>
+    <div class="ops-grid">
+      <div class="ops-cell"><div class="ops-num" data-target="14" data-suffix="+">0</div><div class="ops-lbl" data-en="Years of Experience" data-ar="سنة خبرة">Years of Experience</div></div>
+      <div class="ops-cell"><div class="ops-num" data-target="10" data-suffix="+">0</div><div class="ops-lbl" data-en="Team Members Led" data-ar="أعضاء فريق بقيادتي">Team Members Led</div></div>
+      <div class="ops-cell"><div class="ops-num" data-target="1" data-prefix="$" data-suffix="M+">0</div><div class="ops-lbl" data-en="IT Budgets Managed" data-ar="ميزانيات تقنية مُدارة">IT Budgets Managed</div></div>
+      <div class="ops-cell"><div class="ops-num" data-target="15" data-suffix="+">0</div><div class="ops-lbl" data-en="Vendors &amp; Stakeholders" data-ar="مورّدون وشركاء">Vendors &amp; Stakeholders</div></div>
+    </div>
+  </div>
+</section>
 
 <!-- PILLARS -->
 <section id="pillars" class="reveal">
@@ -447,6 +614,36 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
   </div>
 </section>
 
+<!-- MISSIONS -->
+<section id="missions" class="reveal">
+  <div class="sec-tag">// SELECTED_MISSIONS</div>
+  <h2 class="sec-title" data-en='Selected <span>Missions</span>' data-ar='مهام <span>مختارة</span>'>Selected <span>Missions</span></h2>
+  <p class="sec-sub" data-en="Real engagements, real scope — what was needed, what I did, and what it delivered." data-ar="مهام حقيقية بنطاق حقيقي — ماذا كان مطلوباً، وماذا فعلت، وماذا تحقق.">Real engagements, real scope — what was needed, what I did, and what it delivered.</p>
+  <div class="missions">
+    <article class="mission">
+      <div class="m-tag">WTE WASSERTECHNIK — KUWAIT • 2019 — 2025</div>
+      <h3 data-en="Running the Full IT Function of a Mega Project" data-ar="إدارة وظيفة تقنية المعلومات كاملة لمشروع ضخم">Running the Full IT Function of a Mega Project</h3>
+      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments." data-ar="امتلاك عمليات تقنية المعلومات واستراتيجية البنية التحتية وتقديم الخدمات لمشروع ضخم لمعالجة المياه — مع إبقاء الأنظمة متاحة وآمنة وقابلة للتوسع عبر البيئات المحلية والسحابية.">Own IT operations, infrastructure strategy and service delivery for a major water-treatment project — keeping systems available, secure and scalable across on-premises and cloud environments.</p></div>
+      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors." data-ar="قيادة فريق تقني من أكثر من 10 أعضاء ووظيفة الخدمات المُدارة؛ وإدارة الخوادم والجدران النارية والافتراضية والنسخ الاحتياطي وMicrosoft 365 وAzure؛ وإدارة ميزانيات تفوق مليون دولار ومشتريات تفوق 500 ألف دولار عبر أكثر من 15 مورّداً.">Led a 10+ member IT team and managed-services function; directed servers, firewalls, virtualization, backup, Microsoft 365 and Azure; managed IT budgets over $1M and procurement over $500K across 15+ vendors.</p></div>
+      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery." data-ar="خفض التأخير التشغيلي بنسبة 35% وتحسين زمن حل الحوادث بنسبة 50% وسجل تسليم مشاريع تقنية بالموعد بنسبة 95%.">Operational delays cut by 35%, incident-resolution time improved by 50%, and a 95% on-time record for IT project delivery.</p></div>
+    </article>
+    <article class="mission">
+      <div class="m-tag">INSIYABI IT — EPA KUWAIT • 2025 — PRESENT</div>
+      <h3 data-en="IT &amp; Telecom Delivery for a Government Authority" data-ar="تسليم مشاريع التقنية والاتصالات لجهة حكومية">IT &amp; Telecom Delivery for a Government Authority</h3>
+      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover." data-ar="تسليم مبادرات التقنية والاتصالات للهيئة العامة للبيئة — من تعريف النطاق حتى التنفيذ والتسليم التشغيلي.">Deliver IT and telecom initiatives for the Environment Public Authority — from scope definition through implementation and operational handover.</p></div>
+      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms." data-ar="تنسيق الفرق التقنية وأصحاب المصلحة لدى العميل عبر المراحل والمخاطر والاعتماديات، وتقديم استشارات أولى للبنية التحتية الهجينة وAzure وVMware والشبكات المؤسسية ومنصات Alcatel OXE الصوتية.">Coordinate technical teams and customer stakeholders across milestones, risks and dependencies, and provide senior consultancy for hybrid infrastructure, Azure, VMware, enterprise networks and Alcatel OXE voice platforms.</p></div>
+      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments." data-ar="تسليم المبادرات إلى التشغيل الفعلي مع الحفاظ على الجودة واستمرارية الخدمة والجاهزية التشغيلية عبر بيئات تقنية واتصالات معقدة.">Initiatives delivered into operational handover with quality, service continuity and operational readiness maintained across complex IT and telecom environments.</p></div>
+    </article>
+    <article class="mission">
+      <div class="m-tag">AL-DIYAR UNITED — KPC PROJECT • 2012 — 2016</div>
+      <h3 data-en="Enterprise Support at Oil &amp; Gas Scale" data-ar="دعم مؤسسي بحجم قطاع النفط والغاز">Enterprise Support at Oil &amp; Gas Scale</h3>
+      <div class="m-row"><span class="m-k">CHALLENGE</span><p data-en="Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment." data-ar="دعم بنية Windows التحتية لأكثر من 3,000 مستخدم داخل بيئة مشروع مؤسسي ضخم في قطاع النفط والغاز.">Support Windows domain infrastructure for 3,000+ users within a large enterprise oil-and-gas project environment.</p></div>
+      <div class="m-row"><span class="m-k">ACTION</span><p data-en="Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services." data-ar="تقديم دعم تقني عالي الحجم من المستويين الثاني والثالث عبر BMC Remedy في مجالات الحوسبة للمستخدمين وإدارة الوصول والبريد الإلكتروني وخدمات تقنية الأعمال.">Delivered high-volume L2/L3 technical support through BMC Remedy across user computing, access management, email and business technology services.</p></div>
+      <div class="m-row m-result"><span class="m-k">RESULT</span><p data-en="150+ tickets resolved weekly across the KPC project environment." data-ar="حل أكثر من 150 تذكرة أسبوعياً عبر بيئة مشروع مؤسسة البترول الكويتية.">150+ tickets resolved weekly across the KPC project environment.</p></div>
+    </article>
+  </div>
+</section>
+
 <!-- TECH -->
 <section id="tech" class="reveal">
   <div class="sec-tag">// TECHNICAL_DEPTH</div>
@@ -462,13 +659,54 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
   </div>
 </section>
 
+<!-- EXPERTISE MAP -->
+<section id="expertise" class="reveal">
+  <div class="sec-tag">// EXPERTISE_MAP</div>
+  <h2 class="sec-title" data-en='Expertise <span>Map</span>' data-ar='خريطة <span>الخبرات</span>'>Expertise <span>Map</span></h2>
+  <p class="sec-sub" data-en="Expand any domain for its tools, tenure and a signature result." data-ar="وسّع أي مجال لعرض أدواته وخبرته ونتيجة مميزة له.">Expand any domain for its tools, tenure and a signature result.</p>
+  <div class="xmap">
+    <div class="xdom open">
+      <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="true" aria-controls="xp1"><span data-en="Leadership &amp; Project Delivery" data-ar="القيادة وتسليم المشاريع">Leadership &amp; Project Delivery</span><span class="xdom-ico">+</span></button></h3>
+      <div class="xdom-panel" id="xp1" role="region">
+        <div class="xdom-tools"><span>PMP®</span><span>ITIL</span><span>Agile / Scrum</span><span>BMC Remedy</span><span>KPI Management</span><span>SLA Governance</span><span>Vendor Management</span><span>Budget Planning</span><span>Operational Handover</span></div>
+        <div class="xdom-meta">PMP® CERTIFIED — 2026 • ITIL FOUNDATION</div>
+        <p class="xdom-win"><b>★</b> <span data-en="Led a 10+ member IT team and built relationships with 15+ vendors and stakeholders, improving SLA compliance and service coordination." data-ar="قيادة فريق تقني من أكثر من 10 أعضاء وبناء علاقات مع أكثر من 15 مورّداً وصاحب مصلحة، ما حسّن الالتزام باتفاقيات الخدمة وتنسيق الخدمات.">Led a 10+ member IT team and built relationships with 15+ vendors and stakeholders, improving SLA compliance and service coordination.</span></p>
+      </div>
+    </div>
+    <div class="xdom">
+      <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp2"><span data-en="Infrastructure &amp; Systems" data-ar="البنية التحتية والأنظمة">Infrastructure &amp; Systems</span><span class="xdom-ico">+</span></button></h3>
+      <div class="xdom-panel" id="xp2" role="region" hidden>
+        <div class="xdom-tools"><span>Windows Server 2008–2025</span><span>Active Directory</span><span>DNS / DHCP</span><span>Group Policy</span><span>IIS</span><span>SQL Server</span><span>VMware vSphere / vCenter</span><span>Hyper-V</span><span>Proxmox VE</span><span>SAN / NAS / vSAN</span></div>
+        <div class="xdom-meta">CORE PRACTICE — 2012 — PRESENT</div>
+        <p class="xdom-win"><b>★</b> <span data-en="Directed the administration and lifecycle of enterprise infrastructure at WTE — servers, firewalls, virtualization, backup and replication across on-premises and cloud." data-ar="توجيه إدارة ودورة حياة البنية التحتية المؤسسية في WTE — الخوادم والجدران النارية والافتراضية والنسخ الاحتياطي والنسخ المتماثل عبر البيئات المحلية والسحابية.">Directed the administration and lifecycle of enterprise infrastructure at WTE — servers, firewalls, virtualization, backup and replication across on-premises and cloud.</span></p>
+      </div>
+    </div>
+    <div class="xdom">
+      <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp3"><span data-en="Cloud &amp; Microsoft 365" data-ar="السحابة وMicrosoft 365">Cloud &amp; Microsoft 365</span><span class="xdom-ico">+</span></button></h3>
+      <div class="xdom-panel" id="xp3" role="region" hidden>
+        <div class="xdom-tools"><span>Microsoft Azure</span><span>Microsoft 365</span><span>Exchange Online</span><span>Entra ID</span><span>Hybrid Cloud</span><span>Google Workspace</span><span>Oracle Cloud (OCI)</span><span>Dynamics 365</span><span>Power Platform</span></div>
+        <div class="xdom-meta">AZURE ADMINISTRATOR CERTIFIED — 2022 • M365 SINCE 2016</div>
+        <p class="xdom-win"><b>★</b> <span data-en="Improved Dynamics 365 ERP processes with the business and delivered API-driven Power Platform portals, reducing manual workflows." data-ar="تحسين عمليات Dynamics 365 ERP مع فرق الأعمال وتسليم بوابات مدفوعة بالواجهات البرمجية عبر Power Platform، ما قلّص سير العمل اليدوي.">Improved Dynamics 365 ERP processes with the business and delivered API-driven Power Platform portals, reducing manual workflows.</span></p>
+      </div>
+    </div>
+    <div class="xdom">
+      <h3 class="xdom-h"><button class="xdom-btn" aria-expanded="false" aria-controls="xp4"><span data-en="Security &amp; Networking" data-ar="الأمن والشبكات">Security &amp; Networking</span><span class="xdom-ico">+</span></button></h3>
+      <div class="xdom-panel" id="xp4" role="region" hidden>
+        <div class="xdom-tools"><span>FortiGate</span><span>WatchGuard</span><span>pfSense</span><span>Firewalls</span><span>Switches &amp; Routers</span><span>VLAN / VPN</span><span>Trend Micro</span><span>ESET</span><span>Endpoint Security</span></div>
+        <div class="xdom-meta">ENTERPRISE SECURITY STACK — 2016 — PRESENT</div>
+        <p class="xdom-win"><b>★</b> <span data-en="Managed network and security technologies at B. Online — FortiGate, WatchGuard, pfSense, firewalls, switches, PBX, VoIP and endpoint platforms." data-ar="إدارة تقنيات الشبكات والأمن في B. Online — FortiGate وWatchGuard وpfSense والجدران النارية والمبدّلات وPBX وVoIP ومنصات الحماية الطرفية.">Managed network and security technologies at B. Online — FortiGate, WatchGuard, pfSense, firewalls, switches, PBX, VoIP and endpoint platforms.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CERTS -->
 <section id="certs" class="reveal">
   <div class="sec-tag">// CREDENTIALS_VAULT</div>
   <h2 class="sec-title" data-en='Certification <span>Vault</span>' data-ar='خزنة <span>الشهادات</span>'>Certification <span>Vault</span></h2>
   <p class="sec-sub" data-en="Click any certificate to view the original document." data-ar="اضغط على أي شهادة لعرض المستند الأصلي.">Click any certificate to view the original document.</p>
   <div class="certs">
-    <div class="cert" onclick="openLb('certs/pmp.jpg','PMP — Project Management Professional')"><div>🏅</div><div><div class="n">PMP — Project Management Professional</div><div class="y">PMI ✓ Certified</div></div><span class="view">[ VIEW ]</span></div>
+    <div class="cert" onclick="openLb('certs/pmp.jpg','PMP — Project Management Professional')"><div>🏅</div><div><div class="n">PMP — Project Management Professional</div><div class="y">PMI ✓ Certified</div><a class="verify" href="https://www.pmi.org/certifications/certification-resources/registry" target="_blank" rel="noopener" onclick="event.stopPropagation()">Verify at PMI ↗</a></div><span class="view">[ VIEW ]</span></div>
     <div class="cert" onclick="openLb('certs/azure-admin.jpg','Microsoft Azure Administrator')"><div>☁️</div><div><div class="n">Microsoft Azure Administrator</div><div class="y">Microsoft — 2022</div></div><span class="view">[ VIEW ]</span></div>
     <div class="cert" onclick="openLb('certs/azure-fund.jpg','Microsoft Azure Fundamentals')"><div>☁️</div><div><div class="n">Microsoft Azure Fundamentals</div><div class="y">Microsoft — 2021</div></div><span class="view">[ VIEW ]</span></div>
     <div class="cert" onclick="openLb('certs/oci.jpg','Oracle Cloud Infrastructure')"><div>☁️</div><div><div class="n">Oracle Cloud Infrastructure</div><div class="y">Oracle — 2022</div></div><span class="view">[ VIEW ]</span></div>
@@ -491,7 +729,6 @@ html[dir="rtl"] #toTop{right:auto;left:26px}
     <p data-en="14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation."
        data-ar="+14 عاماً في القيادة التقنية المؤسسية • حاصل على PMP® • إدارة ميزانيات تفوق مليون دولار • قيادة أكثر من 10 محترفين • سحابة وبنية تحتية وERP وحوكمة وتحول رقمي.">14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation.</p>
     <a class="btn btn-gold" href="Maher-Hammad-IT-Manager.pdf" download data-en="⬇ Download IT Manager CV" data-ar="⬇ تحميل السيرة الذاتية">⬇ Download IT Manager CV</a>
-    <div class="switcher" style="margin:24px 0 0"><span class="sw-lbl">// PORTFOLIOS:</span><a href="index.html" class="act">IT Manager</a><a href="systems-administrator.html">Systems Administrator</a><a href="project-manager.html">Project Manager</a></div>
   </div>
 </section>
 
@@ -606,6 +843,88 @@ const toTopBtn=document.getElementById('toTop');
 window.addEventListener('scroll',()=>{toTopBtn.classList.toggle('show',window.scrollY>600);},{passive:true});
 toTopBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
+<script>
+/* ROUND 3: OPS COUNT-UP + EXPERTISE ACCORDION */
+(function(){
+"use strict";
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function finalVal(el){var t=+el.getAttribute('data-target')||0;el.textContent=(el.getAttribute('data-prefix')||'')+t+(el.getAttribute('data-suffix')||'');}
+function countUp(el){
+ var t=+el.getAttribute('data-target')||0,pre=el.getAttribute('data-prefix')||'',suf=el.getAttribute('data-suffix')||'';
+ if(reduce||t<=1){finalVal(el);return;}
+ var start=null,dur=1300;
+ function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var eased=1-Math.pow(1-p,3);el.textContent=pre+Math.round(t*eased)+suf;if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+}
+var strip=document.querySelector('.ops-strip');
+if(strip){
+ if('IntersectionObserver' in window){
+  var oo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){strip.querySelectorAll('.ops-num').forEach(countUp);oo.disconnect();}});},{threshold:.3});
+  oo.observe(strip);
+ }else{strip.querySelectorAll('.ops-num').forEach(countUp);}
+}
+document.querySelectorAll('.xmap').forEach(function(map){
+ var btns=map.querySelectorAll('.xdom-btn');
+ btns.forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var item=btn.closest('.xdom');if(!item)return;
+   var panel=item.querySelector('.xdom-panel');
+   var isOpen=btn.getAttribute('aria-expanded')==='true';
+   btns.forEach(function(b){var it=b.closest('.xdom');if(!it)return;b.setAttribute('aria-expanded','false');it.classList.remove('open');var p=it.querySelector('.xdom-panel');if(p)p.hidden=true;});
+   if(!isOpen){btn.setAttribute('aria-expanded','true');item.classList.add('open');if(panel)panel.hidden=false;}
+  });
+ });
+});
+})();
+</script>
+<script>
+/* ROUND 4: IMPACT KPI COUNT-UP + HERO GLOW PARALLAX */
+(function(){
+"use strict";
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Impact KPI numbers count up when the Impact section scrolls into view (one-shot) */
+var impact=document.getElementById('impact');
+if(impact&&!reduce&&'IntersectionObserver' in window){
+ var vals=impact.querySelectorAll('.kpi .v'),parsed=[];
+ vals.forEach(function(el){
+  var m=/^([^\d-]*)(-?[\d,]*\.?\d+)(.*)$/.exec(el.textContent.trim());
+  if(m)parsed.push({el:el,pre:m[1],raw:m[2],suf:m[3],num:parseFloat(m[2].replace(/,/g,'')),comma:m[2].indexOf(',')>-1,dec:(m[2].split('.')[1]||'').length});
+ });
+ var done=false;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting||done)return;done=true;io.disconnect();
+  parsed.forEach(function(p){
+   var start=null,dur=1200;
+   function step(ts){
+    if(!start)start=ts;
+    var pr=Math.min((ts-start)/dur,1),ez=1-Math.pow(1-pr,3);
+    if(pr>=1){p.el.textContent=p.pre+p.raw+p.suf;return;}
+    var v=p.num*ez;
+    p.el.textContent=p.pre+(p.comma?Math.round(v).toLocaleString('en-US'):v.toFixed(p.dec))+p.suf;
+    requestAnimationFrame(step);
+   }
+   requestAnimationFrame(step);
+  });
+ });},{threshold:.25});
+ io.observe(impact);
+}
+/* Hero glow parallax: decorative ::before layer drifts slower than scroll.
+   Fine pointers only, off for touch and reduced motion; transform-only. */
+var hero=document.querySelector('.hero');
+var fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+if(hero&&!reduce&&fine){
+ var tick=false;
+ function upd(){
+  var y=window.scrollY||window.pageYOffset||0,h=hero.offsetHeight||600;
+  if(y<h)hero.style.setProperty('--py',(y*0.16).toFixed(1)+'px');
+  tick=false;
+ }
+ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});
+ upd();
+}
+})();
+</script>
+
 <script>
 (function () {
   "use strict";
