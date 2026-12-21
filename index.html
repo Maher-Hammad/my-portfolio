@@ -1093,7 +1093,7 @@ if(hero&&!reduce&&fine){
 "use strict";
 var WORKER_URL="https://portfolio-alerts.maher-hammad.workers.dev";
 var PAGE_URL="https://maher-hammad.github.io/my-portfolio/";
-var VCARD_TITLE="IT Manager";
+var VCARD_KEY="manager";
 function curLang(){return document.documentElement.lang==='ar'?'ar':'en';}
 var ua=navigator.userAgent||"";
 function deviceType(){if(/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))return "Tablet";if(/Mobi|iPhone|iPod|Android|BlackBerry|IEMobile|Opera Mini/i.test(ua))return "Mobile";return "Desktop";}
@@ -1110,11 +1110,9 @@ document.querySelectorAll('a[data-cv]').forEach(function(a){
  });
 });
 window.saveContact=function(){
- var lines=["BEGIN:VCARD","VERSION:3.0","N:Hammad;Maher;;;","FN:Maher Hammad","TITLE:"+VCARD_TITLE,"TEL;TYPE=CELL:+96550384844","EMAIL:Maher-Hammad@hotmail.com","URL:"+PAGE_URL,"ADR;TYPE=WORK:;;Kuwait City;;;Kuwait","END:VCARD"];
- var blob=new Blob([lines.join("\r\n")],{type:"text/vcard;charset=utf-8"});
- var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download="Maher-Hammad.vcf";
- document.body.appendChild(a);a.click();
- setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+ var a=document.createElement('a');
+ a.href=WORKER_URL+"/contact.vcf?t="+VCARD_KEY;
+ document.body.appendChild(a);a.click();a.remove();
 };
 var form=document.getElementById('cform');
 if(form){
