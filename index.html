@@ -26,13 +26,6 @@ a,button{cursor:none}
 /* ===== SCROLL PROGRESS ===== */
 #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--goldL));width:0;z-index:200;box-shadow:0 0 12px var(--gold)}
 
-/* ===== BOOT ===== */
-#boot{position:fixed;inset:0;background:#04070F;z-index:999;display:flex;flex-direction:column;justify-content:center;padding:8%;transition:opacity .8s}
-#boot.off{opacity:0;pointer-events:none}
-#boot .line{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:clamp(.75rem,2vw,1rem);margin-bottom:10px}
-#boot .line .g{color:var(--gold)}
-#boot .skip{position:absolute;bottom:30px;right:30px;color:var(--muted);border:1px solid var(--muted);background:none;padding:8px 20px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:.75rem}
-#boot .skip:hover{color:var(--gold);border-color:var(--gold)}
 
 /* ===== NAV ===== */
 nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(6,13,31,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,175,55,.15)}
@@ -190,6 +183,13 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
  .sf1{left:-10px}.sf2{right:-10px}
  .lb-close{right:6px;top:6px}
 }
+
+/* ===== PORTFOLIO SWITCHER ===== */
+.switcher{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:30px;font-family:'JetBrains Mono',monospace;font-size:.72rem;position:relative;z-index:2}
+.switcher .sw-lbl{color:var(--green);letter-spacing:1px}
+.switcher a{color:var(--text);text-decoration:none;border:1px solid rgba(212,175,55,.35);padding:6px 14px;border-radius:20px;transition:.3s;font-weight:600}
+.switcher a:hover{color:var(--gold);border-color:var(--gold)}
+.switcher a.act{background:var(--gold);color:var(--navy);border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -197,8 +197,6 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
 <div id="cursor"></div><div id="cursorRing"></div>
 <div id="progress"></div>
 
-<!-- BOOT -->
-<div id="boot"><div id="bootLines"></div><button class="skip" onclick="endBoot()">SKIP ></button></div>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" onclick="if(event.target===this)closeLb()">
@@ -229,6 +227,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
 <header class="hero">
   <canvas id="matrix"></canvas>
   <div style="width:100%;position:relative;z-index:2">
+  <div class="switcher"><span class="sw-lbl">// PORTFOLIOS:</span><a href="index.html" class="act">IT Manager</a><a href="systems-administrator.html">Systems Administrator</a><a href="project-manager.html">Project Manager</a></div>
   <div class="hero-in">
     <div class="hero-txt">
       <div class="hud" data-en="[ SYSTEM ONLINE ] LOCATION: <b>KUWAIT</b> • OPEN TO: <b>GCC / JORDAN / GLOBAL</b>" data-ar="[ النظام متصل ] الموقع: <b>الكويت</b> • متاح: <b>الخليج / الأردن / العالم</b>">[ SYSTEM ONLINE ] LOCATION: <b>KUWAIT</b> • OPEN TO: <b>GCC / JORDAN / GLOBAL</b></div>
@@ -308,7 +307,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
       <p data-en="The technical foundation of my leadership: enterprise Windows Server, AD, M365, VMware/Hyper-V/Proxmox, Veeam, SAN/NAS, FortiGate security & full datacenter operations."
          data-ar="الأساس التقني لقيادتي: خوادم Windows المؤسسية، AD، M365، الافتراضية، Veeam، التخزين، أمن FortiGate وعمليات مركز بيانات كاملة.">The technical foundation of my leadership: enterprise Windows Server, AD, M365, VMware/Hyper-V/Proxmox, Veeam, SAN/NAS, FortiGate security & full datacenter operations.</p>
       <div class="chips"><span class="chip">Windows Server</span><span class="chip">Virtualization</span><span class="chip">Datacenter</span></div></div>
-    <div class="t-item"><div class="t-date">2014 — 2016</div>
+    <div class="t-item"><div class="t-date">2012 — 2016</div>
       <div class="t-role" data-en="IT Project Engineer" data-ar="مهندس مشاريع تقنية">IT Project Engineer</div>
       <div class="t-org" data-en="Al-Diyar United — Kuwait Petroleum Corporation (KPC)" data-ar="الديار المتحدة — مؤسسة البترول الكويتية (KPC)">Al-Diyar United — Kuwait Petroleum Corporation (KPC)</div>
       <p data-en="Enterprise oil & gas environment: Windows domain for 3,000+ users, 150+ L2/L3 tickets weekly via BMC Remedy."
@@ -362,7 +361,6 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
     <div class="cert" onclick="openLb('certs/odoo.jpg','Odoo Functional Certification')"><div>⚙️</div><div><div class="n">Odoo Functional Certification</div><div class="y">2024</div></div><span class="view">[ VIEW ]</span></div>
     <div class="cert" onclick="openLb('certs/mcse.jpg','MCSE / MCSA / MCP')"><div>🖥️</div><div><div class="n">MCSE / MCSA / MCP</div><div class="y">Microsoft — 2014</div></div><span class="view">[ VIEW ]</span></div>
     <div class="cert" onclick="openLb('certs/itil.jpg','ITIL Foundation v3')"><div>📚</div><div><div class="n">ITIL Foundation v3</div><div class="y">2014</div></div><span class="view">[ VIEW ]</span></div>
-    <div class="cert" onclick="openLb('certs/ccna.jpg','CCNA — Cisco Certified Network Associate')"><div>🌐</div><div><div class="n">CCNA</div><div class="y">Cisco — 2010</div></div><span class="view">[ VIEW ]</span></div>
   </div>
 </section>
 
@@ -377,6 +375,7 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:.75rem;border
     <p data-en="14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation."
        data-ar="+14 عاماً في القيادة التقنية المؤسسية • حاصل على PMP® • إدارة ميزانيات تفوق مليون دولار • قيادة أكثر من 10 محترفين • سحابة وبنية تحتية وERP وحوكمة وتحول رقمي.">14+ years of enterprise IT leadership • PMP® Certified • $1M+ budgets managed • 10+ professionals led • Cloud, infrastructure, ERP, governance & digital transformation.</p>
     <a class="btn btn-gold" href="Maher-Hammad-IT-Manager.pdf" download data-en="⬇ Download IT Manager CV" data-ar="⬇ تحميل السيرة الذاتية">⬇ Download IT Manager CV</a>
+    <div class="switcher" style="margin:24px 0 0"><span class="sw-lbl">// PORTFOLIOS:</span><a href="index.html" class="act">IT Manager</a><a href="systems-administrator.html">Systems Administrator</a><a href="project-manager.html">Project Manager</a></div>
   </div>
 </section>
 
@@ -413,17 +412,6 @@ window.addEventListener('scroll',()=>{
  const h=document.documentElement;
  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';});
 
-/* BOOT */
-const bootTxt=["> boot IT_MANAGER.sys","> loading experience: [██████████████] 14+ YEARS ... OK",
-"> mounting credentials: PMP® | AZURE | ITIL | MCSE | CCNA ... OK",
-"> loading track record: $1M+ BUDGETS | 95% ON-TIME | 10+ TEAM ... OK","> ACCESS GRANTED. WELCOME."];
-let bi=0;
-function bootNext(){if(bi>=bootTxt.length){setTimeout(endBoot,600);return;}
- const d=document.createElement('div');d.className='line';
- d.innerHTML=bootTxt[bi].replace(/OK|ACCESS GRANTED. WELCOME./g,m=>'<span class="g">'+m+'</span>');
- document.getElementById('bootLines').appendChild(d);bi++;setTimeout(bootNext,420);}
-function endBoot(){document.getElementById('boot').classList.add('off');}
-bootNext();
 
 /* MATRIX RAIN */
 const mx=document.getElementById('matrix'),mc=mx.getContext('2d');
@@ -439,8 +427,8 @@ setInterval(()=>{mc.fillStyle='rgba(6,13,31,.12)';mc.fillRect(0,0,mx.width,mx.he
   if(y*16>mx.height&&Math.random()>.975)drops[i]=0;drops[i]++;});},50);
 
 /* TYPED */
-const rolesEN=["Technology Strategy & Governance","Team Leadership & KPIs","Budgets • Vendors • SLAs","Digital Transformation Leader"];
-const rolesAR=["استراتيجية وحوكمة التقنية","قيادة الفرق ومؤشرات الأداء","ميزانيات • موردون • اتفاقيات خدمة","قائد التحول الرقمي"];
+const rolesEN=["Technology Strategy & Governance", "Team Leadership & KPIs", "Budgets • Vendors • SLAs", "Digital Transformation Leader"];
+const rolesAR=["استراتيجية وحوكمة التقنية", "قيادة الفرق ومؤشرات الأداء", "ميزانيات • موردون • اتفاقيات خدمة", "قائد التحول الرقمي"];
 let ri=0,ci=0,del=false;
 function typeLoop(){const roles=lang==='en'?rolesEN:rolesAR;const w=roles[ri%roles.length];
  document.getElementById('typed').textContent=w.substring(0,ci);
@@ -490,7 +478,7 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
  e.target.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w);}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 document.getElementById('yr').textContent=new Date().getFullYear();
-setTimeout(typeLoop,2800);
+setTimeout(typeLoop,600);
 </script>
 </body>
 </html>
