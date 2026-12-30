@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحليلات الموقع | Maher Hammad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080c; --bg2:#0e0e14; --card:rgba(255,255,255,.028);
+    --line:rgba(201,162,39,.22); --line2:rgba(255,255,255,.07);
+    --gold:#c9a227; --gold2:#e8c95a; --gold3:#8a6d1c;
+    --txt:#f2ead2; --mut:#9b9587; --mut2:#6d685c;
+    --green:#3ecf8e; --red:#e05a5a; --blue:#5aa7e0;
+    --shadow:0 18px 50px rgba(0,0,0,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; color:var(--txt);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(201,162,39,.10), transparent 60%),
+      radial-gradient(900px 480px at 8% 0%, rgba(201,162,39,.06), transparent 55%),
+      linear-gradient(180deg,#0a0a10 0%, var(--bg) 40%);
+    min-height:100vh; padding:26px clamp(14px,3.5vw,44px) 60px;
+  }
+  ::selection{background:rgba(201,162,39,.35)}
+  .wrap{max-width:1360px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .crest{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:radial-gradient(circle at 32% 28%, #2a2410, #141007 70%);
+    border:1px solid var(--line); box-shadow:inset 0 0 0 3px rgba(201,162,39,.12), var(--shadow);
+    font-family:'Marcellus',serif; font-size:22px; color:var(--gold2)}
+  .brand h1{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:.2px}
+  .brand h1 span{color:var(--gold2)}
+  .brand p{color:var(--mut);font-size:13px;margin-top:2px}
+  .actions{display:flex;gap:10px;align-items:center}
+  .btn{cursor:pointer;border:1px solid var(--line);color:var(--txt);background:linear-gradient(180deg,rgba(201,162,39,.14),rgba(201,162,39,.05));
+    padding:9px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;transition:.2s}
+  .btn:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border-color:var(--line2);color:var(--mut)}
+  .updated{color:var(--mut2);font-size:12px}
+
+  .gold-rule{height:1px;margin:16px 0 22px;background:linear-gradient(90deg,transparent,var(--gold3),var(--gold),var(--gold3),transparent);opacity:.7}
+
+  /* ---------- KPI cards ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .kpi{position:relative;cursor:pointer;overflow:hidden;border-radius:18px;padding:18px 16px 14px;
+    background:linear-gradient(165deg, rgba(255,255,255,.05), var(--card) 55%); border:1px solid var(--line2);
+    transition:.22s; box-shadow:0 8px 26px rgba(0,0,0,.35)}
+  .kpi::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+  .kpi:hover{transform:translateY(-3px);border-color:var(--line)}
+  .kpi.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold3), 0 14px 34px rgba(0,0,0,.5)}
+  .kpi .lbl{color:var(--mut);font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:7px}
+  .kpi .lbl i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);flex:none}
+  .kpi .num{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .sub{color:var(--mut2);font-size:11.5px;margin-top:2px}
+
+  /* ---------- panels & gauges ---------- */
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
+  .panel{border-radius:18px;padding:20px;background:linear-gradient(165deg, rgba(255,255,255,.04), var(--card) 60%);
+    border:1px solid var(--line2); box-shadow:0 8px 26px rgba(0,0,0,.3)}
+  .panel h3{font-size:15px;font-weight:600;margin-bottom:4px}
+  .panel h3 b{color:var(--gold2);font-weight:600}
+  .panel .hint{color:var(--mut2);font-size:12px;margin-bottom:14px}
+  .span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}
+  @media(max-width:980px){.span4,.span6,.span8{grid-column:span 12}}
+
+  .gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .gauge{text-align:center;padding:6px 2px}
+  .gauge svg{width:104px;height:104px;transform:rotate(-90deg)}
+  .gauge .track{stroke:rgba(255,255,255,.07)}
+  .gauge .val{stroke:url(#goldGrad);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1)}
+  .gauge .gv{font-size:19px;font-weight:700;margin-top:-64px;position:relative}
+  .gauge .gl{color:var(--mut);font-size:12px;margin-top:26px}
+
+  /* bars */
+  .bars{display:flex;flex-direction:column;gap:9px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:10px;font-size:13px;cursor:pointer;border-radius:8px;padding:2px 4px}
+  .bar-row:hover{background:rgba(255,255,255,.03)}
+  .bar-row .nm{color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row .tr{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
+  .bar-row .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));transition:width .8s cubic-bezier(.2,.8,.25,1)}
+  .bar-row .ct{color:var(--mut);text-align:left;font-variant-numeric:tabular-nums}
+
+  /* daily chart */
+  .chart{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:8px}
+  .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+  .chart .bar{width:100%;max-width:30px;border-radius:6px 6px 2px 2px;min-height:3px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold3));box-shadow:0 0 14px rgba(201,162,39,.18);transition:height .8s cubic-bezier(.2,.8,.25,1)}
+  .chart .dl{color:var(--mut2);font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);max-height:52px;overflow:hidden}
+  .chart .dv{color:var(--mut);font-size:10.5px;font-variant-numeric:tabular-nums}
+
+  /* ---------- table ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .chip{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:999px;
+    padding:6px 15px;font-family:inherit;font-size:12.5px;font-weight:600;transition:.18s}
+  .chip:hover{color:var(--txt);border-color:var(--line)}
+  .chip.on{background:linear-gradient(180deg,rgba(201,162,39,.22),rgba(201,162,39,.08));color:var(--gold2);border-color:var(--gold)}
+  .search{margin-inline-start:auto;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:999px;
+    padding:7px 15px;color:var(--txt);font-family:inherit;font-size:13px;min-width:210px;outline:none}
+  .search:focus{border-color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{color:var(--mut);font-weight:500;text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+  td{padding:10px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:top}
+  tbody tr{cursor:pointer;transition:.15s}
+  tbody tr:hover{background:rgba(201,162,39,.05)}
+  .tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid}
+  .tag.visit{color:var(--gold2);border-color:var(--line);background:rgba(201,162,39,.08)}
+  .tag.cv{color:#7ee2ae;border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.08)}
+  .tag.end{color:#9ec9ef;border-color:rgba(90,167,224,.35);background:rgba(90,167,224,.08)}
+  .tag.contact{color:#e8a7d4;border-color:rgba(232,167,212,.35);background:rgba(232,167,212,.08)}
+  .detail{background:rgba(0,0,0,.35);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;margin:4px 0 10px;
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px 22px;font-size:12.5px}
+  .detail div b{color:var(--gold2);font-weight:600;margin-inline-end:6px}
+  .detail div span{color:var(--txt);word-break:break-word}
+  .empty{color:var(--mut2);text-align:center;padding:34px 0;font-size:13.5px}
+  .more{display:block;margin:14px auto 0}
+
+  /* ---------- gate ---------- */
+  #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,8,.86);backdrop-filter:blur(8px)}
+  #gate .box{width:min(400px,92vw);text-align:center;border-radius:22px;padding:36px 30px;
+    background:linear-gradient(170deg,#15151d,#0c0c11);border:1px solid var(--line);box-shadow:var(--shadow)}
+  #gate .crest{margin:0 auto 16px;width:64px;height:64px;font-size:27px}
+  #gate h2{font-size:20px;margin-bottom:6px}
+  #gate p{color:var(--mut);font-size:13px;margin-bottom:20px}
+  #gate input{width:100%;text-align:center;letter-spacing:2px;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+    border-radius:12px;padding:13px;color:var(--txt);font-size:16px;font-family:inherit;outline:none}
+  #gate input:focus{border-color:var(--gold)}
+  #gate .btn{width:100%;margin-top:14px;padding:12px;font-size:15px}
+  #gateErr{color:var(--red);font-size:12.5px;min-height:18px;margin-top:10px}
+  .hidden{display:none!important}
+  footer{margin-top:34px;text-align:center;color:var(--mut2);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <div class="crest">M</div>
+    <h2>لوحة تحليلات الموقع</h2>
+    <p>هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.</p>
+    <input id="keyInput" type="password" placeholder="مفتاح الإدارة" autocomplete="off">
+    <button class="btn" id="enterBtn">دخول</button>
+    <div id="gateErr"></div>
+  </div>
+</div>
+
+<div class="wrap hidden" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="crest">M</div>
+      <div>
+        <h1>لوحة تحليلات <span>الموقع الشخصي</span></h1>
+        <p>كل زيارات صفحاتك الثلاث وتنزيلات السيرة الذاتية والرسائل، بمكان واحد</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="updated" id="updatedAt"></span>
+      <button class="btn" id="refreshBtn">تحديث البيانات</button>
+      <button class="btn ghost" id="lockBtn">قفل</button>
+    </div>
+  </header>
+  <div class="gold-rule"></div>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="grid">
+    <div class="panel span4">
+      <h3>مؤشرات <b>الأداء</b></h3>
+      <div class="hint">نسب محدّثة من كل البيانات المسجلة</div>
+      <div class="gauges" id="gauges"></div>
+    </div>
+    <div class="panel span8">
+      <h3>الزيارات <b>آخر 14 يوم</b></h3>
+      <div class="hint">عدد الزيارات اليومية لصفحاتك</div>
+      <div class="chart" id="dailyChart"></div>
+    </div>
+
+    <div class="panel span4">
+      <h3>البلاد</h3>
+      <div class="hint">اضغط على أي بلد لتصفية السجل</div>
+      <div class="bars" id="countries"></div>
+    </div>
+    <div class="panel span4">
+      <h3>الأجهزة والموديلات</h3>
+      <div class="hint">اضغط على أي جهاز لتصفية السجل</div>
+      <div class="bars" id="devices"></div>
+    </div>
+    <div class="panel span4">
+      <h3>الصفحات والمصادر</h3>
+      <div class="hint">أكثر الصفحات زيارة ومن أين جاء الزوار</div>
+      <div class="bars" id="pages"></div>
+      <div style="height:12px"></div>
+      <div class="bars" id="referrers"></div>
+    </div>
+
+    <div class="panel span12">
+      <h3>سجل <b>الأحداث الكامل</b></h3>
+      <div class="hint">اضغط على أي صف لعرض كل تفاصيله. الزيارة تعني دخولاً، والجلسة تلخّص المدة والنقرات عند المغادرة</div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-f="all">الكل</button>
+        <button class="chip" data-f="visit">الزيارات</button>
+        <button class="chip" data-f="cv_download">تنزيلات CV</button>
+        <button class="chip" data-f="visit_end">الجلسات والمدة</button>
+        <button class="chip" data-f="contact">الرسائل</button>
+        <input class="search" id="searchBox" type="text" placeholder="بحث: بلد، مدينة، جهاز، IP، اسم...">
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>الوقت</th><th>النوع</th><th>الصفحة / الحدث</th><th>المكان</th><th>الجهاز</th><th>التفاصيل</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="noRows">لا توجد أحداث مطابقة بعد</div>
+      <button class="btn ghost more" id="moreBtn">عرض المزيد</button>
+    </div>
+  </div>
+
+  <footer>بيانات الزوار تُحفظ 180 يوماً ثم تُحذف تلقائياً &nbsp;·&nbsp; Maher Hammad Portfolio Analytics</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8c95a"/><stop offset="100%" stop-color="#8a6d1c"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<script>
+"use strict";
+var API = "https://portfolio-alerts.maher-hammad.workers.dev/api/events";
+var KEY = sessionStorage.getItem("admin_key") || "";
+var EVENTS = [];
+var filter = "all", search = "", shown = 60, preset = null;
+
+var $ = function (id) { return document.getElementById(id); };
+
+function fmtDate(ts) {
+  var d = new Date(ts);
+  return d.toLocaleDateString("ar-KW", { day: "numeric", month: "short" }) + " · " +
+         d.toLocaleTimeString("ar-KW", { hour: "2-digit", minute: "2-digit" });
+}
+function durTxt(sec) {
+  sec = parseInt(sec, 10) || 0;
+  if (!sec) return "—";
+  return Math.floor(sec / 60) + "د " + (sec % 60) + "ث";
+}
+function pageName(p) {
+  if (!p) return "—";
+  if (/systems-administrator/.test(p)) return "Systems Administrator";
+  if (/project-manager/.test(p)) return "Project Manager";
+  if (/maher-hammad\.github\.io/.test(p)) return "IT Manager";
+  return p.replace(/^https?:\/\//, "").slice(0, 42);
+}
+function hostOf(u) {
+  if (!u || u === "(direct)") return "دخول مباشر";
+  try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u.slice(0, 30); }
+}
+function countBy(list, fn) {
+  var m = {};
+  list.forEach(function (e) { var k = fn(e); if (k) m[k] = (m[k] || 0) + 1; });
+  return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; });
+}
+
+/* ---------------- data ---------------- */
+function load() {
+  $("updatedAt").textContent = "جارِ التحميل...";
+  fetch(API, { headers: { "X-Admin-Key": KEY } })
+    .then(function (r) {
+      if (r.status === 401) throw new Error("auth");
+      return r.json();
+    })
+    .then(function (j) {
+      EVENTS = j.events || [];
+      $("gate").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("updatedAt").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-KW", { hour: "2-digit", minute: "2-digit" });
+      render();
+    })
+    .catch(function (e) {
+      if (e.message === "auth") {
+        sessionStorage.removeItem("admin_key");
+        $("gate").classList.remove("hidden");
+        $("gateErr").textContent = "المفتاح غير صحيح، حاول مرة أخرى";
+      } else {
+        $("gateErr").textContent = "تعذّر الاتصال بالخادم، حاول مرة أخرى";
+      }
+    });
+}
+
+/* ---------------- render ---------------- */
+function visits() { return EVENTS.filter(function (e) { return e.type === "visit"; }); }
+function cvs() { return EVENTS.filter(function (e) { return e.type === "cv_download"; }); }
+function ends() { return EVENTS.filter(function (e) { return e.type === "visit_end"; }); }
+
+function render() {
+  var v = visits(), cv = cvs(), en = ends();
+  var ips = {}; v.forEach(function (e) { if (e.ip) ips[e.ip] = 1; });
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var vToday = v.filter(function (e) { return e.ts >= today.getTime(); }).length;
+  var avgDur = en.length ? Math.round(en.reduce(function (s, e) { return s + (parseInt(e.durationSec, 10) || 0); }, 0) / en.length) : 0;
+  var clicks = en.reduce(function (s, e) { return s + (parseInt(e.clicks, 10) || 0); }, 0);
+  var ret = v.filter(function (e) { return /Returning/.test(e.visitorType || ""); }).length;
+  var countries = countBy(v, function (e) { return e.country; });
+
+  var kpis = [
+    { id: "visit", lbl: "إجمالي الزيارات", num: v.length, sub: "منذ بدء التسجيل" },
+    { id: "uniq", lbl: "زوار فريدون", num: Object.keys(ips).length, sub: "حسب عنوان IP" },
+    { id: "today", lbl: "زيارات اليوم", num: vToday, sub: today.toLocaleDateString("ar-KW", { weekday: "long", day: "numeric", month: "long" }) },
+    { id: "cv_download", lbl: "تنزيلات الـCV", num: cv.length, sub: "أقوى إشارة اهتمام" },
+    { id: "visit_end", lbl: "متوسط مدة الجلسة", num: durTxt(avgDur), sub: "من " + en.length + " جلسة مكتملة" },
+    { id: "clicks", lbl: "إجمالي النقرات", num: clicks, sub: "داخل الصفحات" },
+    { id: "returning", lbl: "زوار راجعون", num: ret, sub: v.length ? Math.round(ret / v.length * 100) + "% من الزيارات" : "" },
+    { id: "country", lbl: "عدد البلاد", num: countries.length, sub: countries.length ? "الأول: " + countries[0].k : "" }
+  ];
+  $("kpis").innerHTML = kpis.map(function (k) {
+    return '<div class="kpi" data-kpi="' + k.id + '"><div class="lbl"><i></i>' + k.lbl + '</div>' +
+           '<div class="num">' + k.num + '</div><div class="sub">' + k.sub + '</div></div>';
+  }).join("");
+  document.querySelectorAll(".kpi").forEach(function (el) {
+    el.addEventListener("click", function () { kpiClick(el.getAttribute("data-kpi")); });
+  });
+
+  /* gauges */
+  var conv = v.length ? Math.round(cv.length / v.length * 100) : 0;
+  var retP = v.length ? Math.round(ret / v.length * 100) : 0;
+  var mob = v.length ? Math.round(v.filter(function (e) { return e.device === "Mobile"; }).length / v.length * 100) : 0;
+  var durP = Math.min(100, Math.round(avgDur / 180 * 100));
+  var gs = [
+    { v: conv, l: "نسبة تنزيل CV من الزيارات" },
+    { v: retP, l: "نسبة الزوار الراجعين" },
+    { v: mob, l: "نسبة زيارات الموبايل" },
+    { v: durP, l: "المدة مقابل هدف 3 دقائق" }
+  ];
+  var C = 2 * Math.PI * 44;
+  $("gauges").innerHTML = gs.map(function (g) {
+    return '<div class="gauge"><svg viewBox="0 0 104 104"><circle class="track" cx="52" cy="52" r="44" fill="none" stroke-width="9"/>' +
+      '<circle class="val" cx="52" cy="52" r="44" fill="none" stroke-width="9" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - g.v / 100)) + '"/></svg>' +
+      '<div class="gv">' + g.v + '%</div><div class="gl">' + g.l + '</div></div>';
+  }).join("");
+
+  /* daily chart, last 14 days */
+  var days = [];
+  for (var i = 13; i >= 0; i--) {
+    var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
+    var n = v.filter(function (e) { return e.ts >= d.getTime() && e.ts < d.getTime() + 86400000; }).length;
+    days.push({ d: d, n: n });
+  }
+  var max = Math.max.apply(null, days.map(function (x) { return x.n; }).concat([1]));
+  $("dailyChart").innerHTML = days.map(function (x) {
+    return '<div class="col"><div class="dv">' + (x.n || "") + '</div><div class="bar" style="height:' + Math.max(3, x.n / max * 105) + 'px"></div>' +
+      '<div class="dl">' + x.d.toLocaleDateString("ar-KW", { day: "numeric", month: "numeric" }) + '</div></div>';
+  }).join("");
+
+  /* bars */
+  barList("countries", countries.slice(0, 8), "country");
+  barList("devices", countBy(v, function (e) { return e.deviceModel || e.device; }).slice(0, 8), "device");
+  barList("pages", countBy(v, function (e) { return pageName(e.page); }).slice(0, 5), null);
+  barList("referrers", countBy(v, function (e) { return hostOf(e.referrer); }).slice(0, 5), null);
+
+  renderTable();
+}
+
+function barList(id, rows, presetKey) {
+  var max = rows.length ? rows[0].n : 1;
+  $(id).innerHTML = rows.length ? rows.map(function (r) {
+    return '<div class="bar-row" data-preset="' + (presetKey || "") + '" data-val="' + r.k.replace(/"/g, "") + '">' +
+      '<div class="nm">' + r.k + '</div><div class="tr"><div class="fl" style="width:' + Math.round(r.n / max * 100) + '%"></div></div>' +
+      '<div class="ct">' + r.n + '</div></div>';
+  }).join("") : '<div class="empty">لا بيانات بعد</div>';
+  $(id).querySelectorAll(".bar-row").forEach(function (el) {
+    el.addEventListener("click", function () {
+      var pk = el.getAttribute("data-preset");
+      if (!pk) return;
+      preset = { key: pk, val: el.getAttribute("data-val") };
+      shown = 60;
+      renderTable();
+      document.querySelector(".panel.span12").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
+
+function kpiClick(id) {
+  document.querySelectorAll(".kpi").forEach(function (el) { el.classList.toggle("active", el.getAttribute("data-kpi") === id); });
+  preset = null;
+  if (id === "visit" || id === "uniq" || id === "today") setFilter("visit");
+  else if (id === "cv_download") setFilter("cv_download");
+  else if (id === "visit_end" || id === "clicks") setFilter("visit_end");
+  else if (id === "returning") { setFilter("visit"); preset = { key: "visitorType", val: "Returning" }; renderTable(); }
+  else if (id === "country") { document.getElementById("countries").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  document.querySelector(".panel.span12").scrollIntoView({ behavior: "smooth" });
+}
+function setFilter(f) {
+  filter = f; shown = 60;
+  document.querySelectorAll("#filters .chip").forEach(function (c) { c.classList.toggle("on", c.getAttribute("data-f") === f); });
+  renderTable();
+}
+
+/* ---------------- table ---------------- */
+function rowMatches(e) {
+  if (filter !== "all" && e.type !== filter) return false;
+  if (preset) {
+    var val = String(e[preset.key] || "");
+    if (preset.key === "device") { if ((e.deviceModel || e.device) !== preset.val) return false; }
+    else if (val.indexOf(preset.val) < 0) return false;
+  }
+  if (search) {
+    var hay = JSON.stringify(e).toLowerCase();
+    if (hay.indexOf(search.toLowerCase()) < 0) return false;
+  }
+  return true;
+}
+function typeTag(e) {
+  if (e.type === "visit") return '<span class="tag visit">زيارة</span>';
+  if (e.type === "cv_download") return '<span class="tag cv">تنزيل CV</span>';
+  if (e.type === "visit_end") return '<span class="tag end">جلسة</span>';
+  if (e.type === "contact") return '<span class="tag contact">رسالة</span>';
+  return '<span class="tag visit">' + e.type + '</span>';
+}
+function rowMain(e) {
+  if (e.type === "cv_download") return "نزّل: " + (e.cv || "CV") + " · " + pageName(e.page);
+  if (e.type === "visit_end") return "قعد " + durTxt(e.durationSec) + " · " + (e.clicks || 0) + " نقرات · " + pageName(e.page);
+  if (e.type === "contact") return "من " + (e.name || "") + " — " + String(e.message || "").slice(0, 60);
+  var s = pageName(e.page);
+  if (e.linkLabel) s += " · رابط: " + e.linkLabel;
+  return s;
+}
+function rowDetail(e) {
+  if (e.type === "visit_end") return e.clicked ? "كبس على: " + e.clicked : "بدون نقرات مسجلة";
+  if (e.type === "contact") return e.email || "";
+  var parts = [];
+  if (e.browser) parts.push(e.browser + (e.browserVersion ? " " + e.browserVersion : ""));
+  if (e.connection) parts.push(e.connection);
+  if (e.visitorType) parts.push(e.visitorType);
+  return parts.join(" · ");
+}
+var LABELS = { page: "الصفحة", referrer: "جاء من", ip: "IP", country: "البلد", city: "المدينة", region: "المنطقة", isp: "مزود النت", device: "نوع الجهاز", deviceModel: "موديل الجهاز", os: "النظام", osVersion: "نسخة النظام", browser: "المتصفح", browserVersion: "نسخة المتصفح", cpuCores: "أنوية المعالج", ram: "الرام GB", connection: "الاتصال", battery: "البطارية", screen: "الشاشة", screenDetail: "تفاصيل الشاشة", viewport: "نافذة العرض", language: "اللغة", languages: "اللغات", timezone: "المنطقة الزمنية", localTime: "وقته المحلي", visitorType: "الزائر", campaign: "الحملة", linkLabel: "الرابط أُرسل إلى", userAgent: "User Agent", cv: "الملف المنزّل", durationSec: "المدة بالثواني", clicks: "النقرات", clicked: "كبس على", name: "الاسم", email: "الإيميل", company: "الشركة", message: "الرسالة" };
+function detailHtml(e) {
+  var keys = Object.keys(e).filter(function (k) { return k !== "type" && k !== "ts" && e[k] !== "" && e[k] != null; });
+  return '<div class="detail">' + keys.map(function (k) {
+    return "<div><b>" + (LABELS[k] || k) + ":</b><span>" + String(e[k]).replace(/</g, "&lt;") + "</span></div>";
+  }).join("") + "</div>";
+}
+function renderTable() {
+  var rows = EVENTS.filter(rowMatches);
+  var slice = rows.slice(0, shown);
+  $("tbody").innerHTML = slice.map(function (e, i) {
+    return '<tr data-i="' + EVENTS.indexOf(e) + '"><td style="white-space:nowrap">' + fmtDate(e.ts) + '</td><td>' + typeTag(e) + '</td>' +
+      '<td>' + rowMain(e).replace(/</g, "&lt;") + '</td>' +
+      '<td>' + ([e.city, e.country].filter(Boolean).join("، ") || "—") + '</td>' +
+      '<td>' + ((e.deviceModel || e.device || "—")) + '</td>' +
+      '<td style="color:var(--mut)">' + rowDetail(e).replace(/</g, "&lt;") + '</td></tr>' +
+      '<tr class="detail-row hidden"><td colspan="6">' + detailHtml(e) + '</td></tr>';
+  }).join("");
+  $("noRows").classList.toggle("hidden", rows.length > 0);
+  $("moreBtn").style.display = rows.length > shown ? "block" : "none";
+  document.querySelectorAll("#tbody tr[data-i]").forEach(function (tr) {
+    tr.addEventListener("click", function () {
+      var next = tr.nextElementSibling;
+      if (next) next.classList.toggle("hidden");
+    });
+  });
+}
+
+/* ---------------- wiring ---------------- */
+document.querySelectorAll("#filters .chip").forEach(function (c) {
+  c.addEventListener("click", function () { preset = null; setFilter(c.getAttribute("data-f")); });
+});
+$("searchBox").addEventListener("input", function () { search = this.value; shown = 60; renderTable(); });
+$("moreBtn").addEventListener("click", function () { shown += 60; renderTable(); });
+$("refreshBtn").addEventListener("click", load);
+$("lockBtn").addEventListener("click", function () {
+  sessionStorage.removeItem("admin_key"); KEY = "";
+  $("app").classList.add("hidden"); $("gate").classList.remove("hidden");
+});
+function tryEnter() {
+  var v = $("keyInput").value.trim();
+  if (!v) return;
+  KEY = v; sessionStorage.setItem("admin_key", v);
+  $("gateErr").textContent = "";
+  load();
+}
+$("enterBtn").addEventListener("click", tryEnter);
+$("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") tryEnter(); });
+if (KEY) load();
+</script>
+</body>
+</html>

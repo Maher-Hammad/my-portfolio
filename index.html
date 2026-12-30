@@ -990,12 +990,6 @@ if(hero&&!reduce&&fine){
     if (localStorage.getItem("ownerDevice") === "1") return;
   } catch (e) { /* storage unavailable: keep tracking */ }
 
-  /* Once per browser session */
-  try {
-    if (sessionStorage.getItem("__vt_sent")) return;
-    sessionStorage.setItem("__vt_sent", "1");
-  } catch (e) { /* if sessionStorage is blocked, still send once for this page load */ }
-
   var ua = navigator.userAgent || "";
   function deviceType() {
     if (/iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return "Tablet";
@@ -1018,48 +1012,167 @@ if(hero&&!reduce&&fine){
     if (/Safari\//i.test(ua)) return "Safari";
     return "Unknown";
   }
+  function browserVersion() {
+    var v = ua.match(/Version\/([\d.]+)/);
+    if (/Safari\//.test(ua) && !/Chrome\//.test(ua) && v) return v[1];
+    var m = ua.match(/(?:Edg|OPR|Firefox|Chrome)\/([\d.]+)/);
+    return m ? m[1] : "";
+  }
+  function osVersion() {
+    var m;
+    if ((m = ua.match(/Windows NT ([\d.]+)/))) return m[1] === "10.0" ? "10 / 11" : m[1];
+    if ((m = ua.match(/Android ([\d.]+)/))) return m[1];
+    if ((m = ua.match(/(?:iPhone OS|CPU OS) ([\d_]+)/))) return m[1].replace(/_/g, ".");
+    if ((m = ua.match(/Mac OS X ([\d_]+)/))) return m[1].replace(/_/g, ".");
+    return "";
+  }
+  function modelFromUA() {
+    var m = ua.match(/;\s*([^;)]+?)\s+Build\//) || ua.match(/Android[^;]*;\s*([^;)]+?)\)/);
+    if (m && m[1] && !/^(Linux|Android|Mobile|Tablet|K)$/i.test(m[1].trim())) return m[1].trim();
+    if (/iPhone/.test(ua)) return "iPhone";
+    if (/iPad/.test(ua)) return "iPad";
+    return "";
+  }
+  function qs(name) {
+    var m = location.search.match(new RegExp("[?&]" + name + "=([^&]+)"));
+    if (!m) return "";
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")).slice(0, 60); } catch (e) { return ""; }
+  }
 
   var data = {
     page: location.href,
     referrer: document.referrer || "(direct)",
     language: navigator.language || "",
+    languages: (navigator.languages || []).join(", "),
     screen: (window.screen ? screen.width + "x" + screen.height : ""),
+    screenDetail: (window.screen ? ("@" + (window.devicePixelRatio || 1) + "x, " + (screen.colorDepth || "") + "-bit") : ""),
     viewport: window.innerWidth + "x" + window.innerHeight,
     device: deviceType(),
+    deviceModel: modelFromUA(),
     os: osName(),
+    osVersion: osVersion(),
     browser: browserName(),
+    browserVersion: browserVersion(),
+    cpuCores: navigator.hardwareConcurrency || "",
+    ram: navigator.deviceMemory || "",
+    connection: "",
+    battery: "",
+    visitorType: "",
+    campaign: [qs("utm_source"), qs("utm_medium"), qs("utm_campaign")].filter(Boolean).join(" / "),
+    linkLabel: qs("ref") || qs("to") || qs("c"),
     userAgent: ua,
     localTime: new Date().toString(),
     timezone: (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || "",
     ip: "", country: "", city: "", region: "", isp: ""
   };
 
+  /* Connection type / speed */
+  try {
+    var conn = navigator.connection;
+    if (conn) {
+      var cp = [];
+      if (conn.effectiveType) cp.push(conn.effectiveType);
+      if (conn.downlink) cp.push("~" + conn.downlink + " Mbps");
+      if (conn.rtt) cp.push(conn.rtt + " ms");
+      data.connection = cp.join(", ");
+    }
+  } catch (e) { /* ignore */ }
+
+  /* Returning visitor + visit number */
+  try {
+    var vc = parseInt(localStorage.getItem("pv_count") || "0", 10) + 1;
+    localStorage.setItem("pv_count", String(vc));
+    data.visitorType = vc > 1 ? "Returning, visit #" + vc : "New visitor";
+  } catch (e) { /* ignore */ }
+
+  /* Client hints: exact device model and full versions (Chrome/Android) */
+  try {
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(["model", "platformVersion", "uaFullVersion"])
+        .then(function (h) {
+          if (h.model) data.deviceModel = h.model;
+          if (h.uaFullVersion) data.browserVersion = h.uaFullVersion;
+          if (h.platformVersion && /Android/i.test(ua)) data.osVersion = h.platformVersion;
+        })
+        .catch(function () {});
+    }
+  } catch (e) { /* ignore */ }
+
+  /* Battery level */
+  try {
+    if (navigator.getBattery) {
+      navigator.getBattery()
+        .then(function (b) { data.battery = Math.round(b.level * 100) + "%" + (b.charging ? " (charging)" : ""); })
+        .catch(function () {});
+    }
+  } catch (e) { /* ignore */ }
+
+  /* ---- Session duration + click counting (runs on every page) ---- */
+  function sget(k, dflt) { try { return sessionStorage.getItem("__vt_" + k) || dflt; } catch (e) { return dflt; } }
+  function sset(k, v) { try { sessionStorage.setItem("__vt_" + k, v); } catch (e) { /* ignore */ } }
+  if (!sget("start")) sset("start", String(Date.now()));
+  if (!sget("clicks")) sset("clicks", "0");
+  document.addEventListener("click", function (ev) {
+    try {
+      sset("clicks", String(parseInt(sget("clicks", "0"), 10) + 1));
+      var t = ev.target;
+      var el = t && t.closest ? t.closest("a,button,[data-cv]") : null;
+      var label = "";
+      if (el) {
+        label = el.getAttribute("data-cv")
+          ? "CV: " + el.getAttribute("data-cv")
+          : (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
+      }
+      if (label) {
+        var items = sget("clicked", "").split(" | ").filter(Boolean);
+        if (items.indexOf(label) < 0 && items.length < 10) {
+          items.push(label);
+          sset("clicked", items.join(" | "));
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }, true);
+  var endSent = false;
+  window.addEventListener("pagehide", function () {
+    if (endSent) return;
+    endSent = true;
+    try {
+      var secs = Math.round((Date.now() - parseInt(sget("start", String(Date.now())), 10)) / 1000);
+      var clicks = parseInt(sget("clicks", "0"), 10);
+      if (secs < 10 && clicks === 0) return;
+      fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "visit_end",
+          page: location.href,
+          ip: data.ip, country: data.country, city: data.city,
+          device: data.device, deviceModel: data.deviceModel,
+          linkLabel: data.linkLabel,
+          durationSec: secs,
+          clicks: clicks,
+          clicked: sget("clicked", "")
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) { /* ignore */ }
+  });
+
+  /* Once per browser session: the visit alert itself */
+  try {
+    if (sessionStorage.getItem("__vt_sent")) return;
+    sessionStorage.setItem("__vt_sent", "1");
+  } catch (e) { /* if sessionStorage is blocked, still send once for this page load */ }
+
   var sent = false;
   function send() {
     if (sent) return;
     sent = true;
     try {
-      var payload = {
-        page: data.page,
-        referrer: data.referrer,
-        ip: data.ip,
-        country: data.country,
-        city: data.city,
-        region: data.region,
-        isp: data.isp,
-        device: data.device,
-        os: data.os,
-        browser: data.browser,
-        screen: data.screen,
-        language: data.language,
-        localTime: data.localTime,
-        timezone: data.timezone,
-        userAgent: data.userAgent
-      };
       fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(data),
         keepalive: true
       }).catch(function () {});
     } catch (e) { /* fail silently */ }
@@ -1100,6 +1213,24 @@ function osName(){if(/Windows NT/i.test(ua))return "Windows";if(/iPhone|iPad|iPo
 function browserName(){if(/Edg\//i.test(ua))return "Edge";if(/OPR\/|Opera/i.test(ua))return "Opera";if(/Firefox\//i.test(ua))return "Firefox";if(/Chrome\//i.test(ua))return "Chrome";if(/Safari\//i.test(ua))return "Safari";return "Unknown";}
 var V={page:location.href,referrer:document.referrer||"(direct)",ip:"",country:"",city:"",region:"",isp:"",device:deviceType(),os:osName(),browser:browserName(),screen:(window.screen?screen.width+"x"+screen.height:""),language:navigator.language||"",localTime:new Date().toString(),timezone:(window.Intl&&Intl.DateTimeFormat().resolvedOptions().timeZone)||"",userAgent:ua};
 try{fetch("https://ipwho.is/").then(function(r){return r.json();}).then(function(j){if(j&&j.success!==false){V.ip=j.ip||"";V.country=j.country||"";V.city=j.city||"";V.region=j.region||"";V.isp=(j.connection&&(j.connection.org||j.connection.isp))||"";}}).catch(function(){});}catch(e){}
+/* ROUND 6: visitor enrichment for CV alerts (device model, versions, hardware) */
+(function(){try{
+var m=ua.match(/;\s*([^;)]+?)\s+Build\//)||ua.match(/Android[^;]*;\s*([^;)]+?)\)/);
+V.deviceModel=(m&&m[1])?m[1].trim():(/iPhone/.test(ua)?"iPhone":(/iPad/.test(ua)?"iPad":""));
+var bv=ua.match(/(?:Edg|OPR|Firefox|Chrome)\/([\d.]+)/);V.browserVersion=bv?bv[1]:"";
+var ov=ua.match(/Android ([\d.]+)/)||ua.match(/(?:iPhone OS|CPU OS) ([\d_]+)/)||ua.match(/Mac OS X ([\d_]+)/);V.osVersion=ov?ov[1].replace(/_/g,"."):(/Windows NT 10/.test(ua)?"10 / 11":"");
+V.cpuCores=navigator.hardwareConcurrency||"";V.ram=navigator.deviceMemory||"";
+V.screenDetail=window.screen?("@"+(window.devicePixelRatio||1)+"x, "+(screen.colorDepth||"")+"-bit"):"";
+V.languages=(navigator.languages||[]).join(", ");
+V.linkLabel="";try{var q=location.search.match(/[?&](?:ref|to|c)=([^&]+)/);if(q)V.linkLabel=decodeURIComponent(q[1].replace(/\+/g," ")).slice(0,60);}catch(e){}
+V.visitorType="";try{var vc2=parseInt(localStorage.getItem("pv_count")||"0",10);V.visitorType=vc2>1?("Returning, visit #"+vc2):(vc2===1?"New visitor":"");}catch(e){}
+V.campaign="";V.connection="";V.battery="";
+try{var um=[["utm_source"],["utm_medium"],["utm_campaign"]].map(function(k){var mm=location.search.match(new RegExp("[?&]"+k[0]+"=([^&]+)"));return mm?decodeURIComponent(mm[1].replace(/\+/g," ")).slice(0,60):"";}).filter(Boolean);V.campaign=um.join(" / ");}catch(e){}
+if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(["model","uaFullVersion"]).then(function(h){if(h.model)V.deviceModel=h.model;if(h.uaFullVersion)V.browserVersion=h.uaFullVersion;}).catch(function(){});}
+if(navigator.getBattery){navigator.getBattery().then(function(b){V.battery=Math.round(b.level*100)+"%"+(b.charging?" (charging)":"");}).catch(function(){});}
+var cn=navigator.connection;if(cn){var pp=[];if(cn.effectiveType)pp.push(cn.effectiveType);if(cn.downlink)pp.push("~"+cn.downlink+" Mbps");V.connection=pp.join(", ");}
+}catch(e){}})();
+
 function post(payload){try{return fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true});}catch(e){return Promise.reject(e);}}
 document.querySelectorAll('a[data-cv]').forEach(function(a){
  a.addEventListener('click',function(){
