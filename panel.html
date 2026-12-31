@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة التحكم | Maher Hammad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080c; --bg2:#0e0e14; --card:rgba(255,255,255,.028);
+    --line:rgba(201,162,39,.22); --line2:rgba(255,255,255,.07);
+    --gold:#c9a227; --gold2:#e8c95a; --gold3:#8a6d1c;
+    --txt:#f2ead2; --mut:#9b9587; --mut2:#6d685c;
+    --green:#3ecf8e; --red:#e05a5a; --blue:#5aa7e0;
+    --shadow:0 18px 50px rgba(0,0,0,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'IBM Plex Sans Arabic',system-ui,sans-serif; color:var(--txt);
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(201,162,39,.10), transparent 60%),
+      radial-gradient(900px 480px at 8% 0%, rgba(201,162,39,.06), transparent 55%),
+      linear-gradient(180deg,#0a0a10 0%, var(--bg) 40%);
+    min-height:100vh; padding:22px clamp(12px,3.5vw,44px) 56px;
+  }
+  ::selection{background:rgba(201,162,39,.35)}
+  .wrap{max-width:1360px;margin:0 auto}
+  .hidden{display:none!important}
+
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .crest{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:radial-gradient(circle at 32% 28%, #2a2410, #141007 70%);
+    border:1px solid var(--line); box-shadow:inset 0 0 0 3px rgba(201,162,39,.12), var(--shadow);
+    font-family:'Marcellus',serif; font-size:22px; color:var(--gold2)}
+  .brand h1{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:.2px}
+  .brand h1 span{color:var(--gold2)}
+  .brand p{color:var(--mut);font-size:13px;margin-top:2px}
+  .actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .btn{cursor:pointer;border:1px solid var(--line);color:var(--txt);background:linear-gradient(180deg,rgba(201,162,39,.14),rgba(201,162,39,.05));
+    padding:9px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;transition:.2s}
+  .btn:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;border-color:var(--line2);color:var(--mut)}
+  .btn.on{background:linear-gradient(180deg,rgba(201,162,39,.3),rgba(201,162,39,.12));color:var(--gold2);border-color:var(--gold)}
+  .updated{color:var(--mut2);font-size:12px}
+  .gold-rule{height:1px;margin:14px 0 20px;background:linear-gradient(90deg,transparent,var(--gold3),var(--gold),var(--gold3),transparent);opacity:.7}
+
+  /* summary strip */
+  .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .strip .cell{border-radius:16px;padding:14px 16px;background:linear-gradient(165deg,rgba(255,255,255,.05),var(--card) 55%);
+    border:1px solid var(--line2);box-shadow:0 8px 26px rgba(0,0,0,.3)}
+  .strip .lbl{color:var(--mut);font-size:12px;font-weight:500;display:flex;align-items:center;gap:7px}
+  .strip .lbl i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);flex:none}
+  .strip .big{font-size:clamp(20px,2.4vw,27px);font-weight:700;margin-top:5px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .strip .big.alert{color:#ff8a8a}
+
+  /* section cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:16px}
+  .sec{--acc:#c9a227;position:relative;overflow:hidden;border-radius:20px;padding:20px 18px 16px;cursor:pointer;
+    background:linear-gradient(165deg, rgba(255,255,255,.045), var(--card) 60%);border:1px solid var(--line2);
+    box-shadow:0 10px 30px rgba(0,0,0,.35);transition:.22s}
+  .sec::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:.75}
+  .sec:hover{transform:translateY(-3px);border-color:var(--acc)}
+  .sec.active{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc), 0 16px 38px rgba(0,0,0,.5)}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .sec-ic{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;color:var(--acc);
+    background:color-mix(in srgb, var(--acc) 13%, transparent);border:1px solid color-mix(in srgb, var(--acc) 40%, transparent)}
+  .sec-ic svg{width:24px;height:24px}
+  .sec-head h2{font-size:17.5px;font-weight:700;line-height:1.3}
+  .sec-head .chev{margin-inline-start:auto;color:var(--mut2);transition:.25s;flex:none}
+  .sec.active .chev{transform:rotate(180deg);color:var(--acc)}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+  .tile{border-radius:14px;padding:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.05)}
+  .tile .tv{display:flex;align-items:center;gap:9px}
+  .tile .num{font-size:clamp(19px,2vw,24px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15;word-break:break-word}
+  .tile .ring{flex:none;width:42px;height:42px;transform:rotate(-90deg)}
+  .tile .ring .trk{stroke:rgba(255,255,255,.08)}
+  .tile .ring .vl{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.25,1)}
+  .tile .bar{height:4px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:9px;overflow:hidden}
+  .tile .bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,transparent,var(--acc));opacity:.55}
+  .tile .tl{color:var(--txt);font-size:12.5px;font-weight:600;margin-top:8px;line-height:1.45}
+  .tile .ts{color:var(--mut2);font-size:11.5px;margin-top:2px;line-height:1.5}
+  .sec-foot{margin-top:14px;display:flex;justify-content:flex-end}
+  .dbtn{cursor:pointer;border:1px solid color-mix(in srgb, var(--acc) 45%, transparent);color:var(--acc);background:transparent;
+    padding:7px 16px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;transition:.2s}
+  .dbtn:hover{background:color-mix(in srgb, var(--acc) 14%, transparent)}
+
+  /* detail panel */
+  .detail{margin-top:16px;border-radius:20px;padding:22px 20px;position:relative;overflow:hidden;
+    background:linear-gradient(165deg, rgba(255,255,255,.04), var(--card) 60%);border:1px solid var(--acc,#c9a227);
+    box-shadow:0 14px 38px rgba(0,0,0,.45);animation:slideIn .3s cubic-bezier(.2,.8,.25,1)}
+  @keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .detail::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--acc,#c9a227),transparent)}
+  .detail-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .detail-head h2{font-size:19px;font-weight:700}
+  .xbtn{margin-inline-start:auto;cursor:pointer;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;
+    border:1px solid var(--line2);background:transparent;color:var(--mut);font-size:16px;font-family:inherit;transition:.2s}
+  .xbtn:hover{color:var(--txt);border-color:var(--acc,#c9a227)}
+  .grp{margin-top:16px}
+  .grp h3{font-size:14.5px;font-weight:700;color:var(--acc,#c9a227);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .grp h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb, var(--acc,#c9a227) 35%, transparent),transparent)}
+  .grp ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .grp li{font-size:13.5px;line-height:1.65;color:var(--txt);padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.025);
+    border-inline-start:3px solid color-mix(in srgb, var(--acc,#c9a227) 55%, transparent)}
+  .links{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+  .lbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;
+    border:1px solid color-mix(in srgb, var(--acc,#c9a227) 45%, transparent);color:var(--txt);
+    background:color-mix(in srgb, var(--acc,#c9a227) 9%, transparent);
+    padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;transition:.2s}
+  .lbtn:hover{transform:translateY(-1px);background:color-mix(in srgb, var(--acc,#c9a227) 18%, transparent)}
+  .lbtn svg{width:14px;height:14px;color:var(--acc,#c9a227)}
+  .empty{color:var(--mut2);text-align:center;padding:30px 0;font-size:13.5px}
+
+  .errbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid rgba(224,90,90,.45);background:rgba(224,90,90,.08);
+    color:#ffb3b3;border-radius:14px;padding:13px 16px;font-size:13.5px;margin-bottom:16px}
+  .errbar .btn{margin-inline-start:auto;border-color:rgba(224,90,90,.5);background:transparent;color:#ffb3b3}
+
+  /* gate */
+  #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,8,.86);backdrop-filter:blur(8px)}
+  #gate .box{width:min(400px,92vw);text-align:center;border-radius:22px;padding:36px 30px;position:relative;
+    background:linear-gradient(170deg,#15151d,#0c0c11);border:1px solid var(--line);box-shadow:var(--shadow)}
+  #gate .crest{margin:0 auto 16px;width:64px;height:64px;font-size:27px}
+  #gate h2{font-size:20px;margin-bottom:6px}
+  #gate p{color:var(--mut);font-size:13px;margin-bottom:20px}
+  #gate input{width:100%;text-align:center;letter-spacing:1px;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+    border-radius:12px;padding:13px;color:var(--txt);font-size:16px;font-family:inherit;outline:none;margin-bottom:10px}
+  #gate input:focus{border-color:var(--gold)}
+  #gate .btn{width:100%;margin-top:6px;padding:12px;font-size:15px}
+  #gateErr{color:var(--red);font-size:12.5px;min-height:18px;margin-top:10px}
+  .langBtn{position:absolute;top:14px;inset-inline-end:14px;padding:5px 13px;font-size:12px;width:auto!important;margin-top:0!important}
+  footer{margin-top:34px;text-align:center;color:var(--mut2);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="box">
+    <button class="btn ghost langBtn" id="gateLangBtn">EN</button>
+    <div class="crest">M</div>
+    <h2 data-i18n="gateTitle">لوحة التحكم</h2>
+    <p data-i18n="gateSub">هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.</p>
+    <input id="keyInput" type="password" data-i18n-ph="keyPh" placeholder="مفتاح الإدارة" autocomplete="off">
+    <button class="btn" id="enterBtn" data-i18n="enter">دخول</button>
+    <div id="gateErr"></div>
+  </div>
+</div>
+
+<div class="wrap hidden" id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="crest">M</div>
+      <div>
+        <h1><span data-i18n="title1">لوحة</span> <span data-i18n="title2">التحكم</span></h1>
+        <p data-i18n="sub">كل الشغل والمواضيع بينا، بنظرة وحدة</p>
+      </div>
+    </div>
+    <div class="actions">
+      <span class="updated" id="updatedAt"></span>
+      <button class="btn ghost" id="langBtn">EN</button>
+      <button class="btn" id="refreshBtn" data-i18n="refresh">تحديث البيانات</button>
+      <button class="btn ghost" id="autoBtn" data-i18n="autoRefresh">تحديث تلقائي</button>
+      <button class="btn ghost" id="lockBtn" data-i18n="lock">قفل</button>
+    </div>
+  </header>
+  <div class="gold-rule"></div>
+
+  <div class="errbar hidden" id="errBar">
+    <span id="errTxt"></span>
+    <button class="btn" id="retryBtn" data-i18n="retry">إعادة المحاولة</button>
+  </div>
+
+  <section class="strip" id="strip"></section>
+  <section class="cards" id="cards"></section>
+  <div id="detailHost"></div>
+
+  <footer><span data-i18n="footer">لوحة تحكم خاصة · Maher Hammad</span></footer>
+</div>
+
+<script>
+"use strict";
+var API = "https://portfolio-alerts.maher-hammad.workers.dev/api/panel";
+var KEY = sessionStorage.getItem("admin_key") || "";
+var DATA = null, openId = null, autoTimer = null, clockTimer = null;
+var LANG = localStorage.getItem("dash_lang") || "ar";
+
+var I18N = {
+  ar: {
+    gateTitle: "لوحة التحكم", gateSub: "هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.",
+    keyPh: "مفتاح الإدارة", enter: "دخول",
+    title1: "لوحة", title2: "التحكم", sub: "كل الشغل والمواضيع بينا، بنظرة وحدة",
+    refresh: "تحديث البيانات", autoRefresh: "تحديث تلقائي", lock: "قفل", retry: "إعادة المحاولة",
+    loading: "جارِ التحميل...", lastUpdate: "آخر تحديث: ",
+    badKey: "المفتاح غير صحيح، حاول مرة أخرى", connErr: "تعذّر الاتصال بالخادم، حاول مرة أخرى",
+    sUpdated: "آخر تحديث للبيانات", sSections: "المواضيع", sDecisions: "قرارات مفتوحة بانتظارك", sClock: "الوقت الآن · الكويت",
+    details: "التفاصيل", close: "إغلاق", openLink: "فتح الرابط", noDetails: "ما في تفاصيل إضافية بهالموضوع",
+    footer: "لوحة تحكم خاصة · Maher Hammad"
+  },
+  en: {
+    gateTitle: "Mission Control", gateSub: "This page is private to the site owner. Enter the admin key to continue.",
+    keyPh: "Admin key", enter: "Enter",
+    title1: "Mission", title2: "Control", sub: "All our work and topics, at a glance",
+    refresh: "Refresh data", autoRefresh: "Auto-refresh", lock: "Lock", retry: "Retry",
+    loading: "Loading...", lastUpdate: "Last update: ",
+    badKey: "Incorrect key, please try again", connErr: "Could not reach the server, please try again",
+    sUpdated: "Data last updated", sSections: "Topics", sDecisions: "Open decisions waiting on you", sClock: "Now · Kuwait",
+    details: "Details", close: "Close", openLink: "Open link", noDetails: "No further details in this topic",
+    footer: "Private control panel · Maher Hammad"
+  }
+};
+function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k; }
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function pick(o, base) { return LANG === "ar" ? (o[base + "_ar"] || "") : (o[base + "_en"] || o[base + "_ar"] || ""); }
+function safeUrl(u) {
+  u = String(u || "");
+  return /^https?:\/\//i.test(u) ? u : "#";
+}
+
+var ACCENTS = {
+  gold: "#c9a227", amber: "#f0b429", violet: "#a78bfa", cyan: "#38bdf8",
+  green: "#3ecf8e", red: "#e05a5a", blue: "#5aa7e0", slate: "#94a3b8"
+};
+var ICONS = {
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/>',
+  coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/>',
+  play: '<circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5Z" fill="currentColor" stroke="none"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20Z"/>',
+  plug: '<path d="M9 7V3M15 7V3"/><path d="M7 7h10v4a5 5 0 0 1-10 0Z"/><path d="M12 16v5"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  gauge: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+  star: '<path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z"/>'
+};
+function icon(name, size) {
+  var inner = ICONS[name] || ICONS.star;
+  return '<svg viewBox="0 0 24 24" width="' + (size || 24) + '" height="' + (size || 24) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
+}
+var CHEV = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>';
+var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>';
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.title = LANG === "ar" ? "لوحة التحكم | Maher Hammad" : "Mission Control | Maher Hammad";
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+  $("langBtn").textContent = LANG === "ar" ? "EN" : "عربي";
+  $("gateLangBtn").textContent = LANG === "ar" ? "EN" : "عربي";
+  if (DATA) render();
+}
+function setLang(l) { LANG = l; localStorage.setItem("dash_lang", l); applyLang(); }
+
+/* ---------- clock ---------- */
+function tickClock() {
+  var el = $("clockVal");
+  if (!el) return;
+  try {
+    el.textContent = new Intl.DateTimeFormat(LANG === "ar" ? "ar-KW" : "en-GB", {
+      timeZone: "Asia/Kuwait", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+    }).format(new Date());
+  } catch (e) { el.textContent = new Date().toLocaleTimeString(); }
+}
+
+/* ---------- data ---------- */
+function load() {
+  $("updatedAt").textContent = t("loading");
+  fetch(API, { headers: { "X-Admin-Key": KEY } })
+    .then(function (r) {
+      if (r.status === 401) throw new Error("auth");
+      if (!r.ok) throw new Error("net");
+      return r.json();
+    })
+    .then(function (j) {
+      DATA = j;
+      $("gate").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("errBar").classList.add("hidden");
+      $("updatedAt").textContent = t("lastUpdate") + (j.updated || "");
+      render();
+    })
+    .catch(function (e) {
+      if (e.message === "auth") {
+        sessionStorage.removeItem("admin_key");
+        KEY = "";
+        $("gate").classList.remove("hidden");
+        $("app").classList.add("hidden");
+        $("gateErr").textContent = t("badKey");
+      } else if (DATA) {
+        $("errTxt").textContent = t("connErr");
+        $("errBar").classList.remove("hidden");
+        $("updatedAt").textContent = t("lastUpdate") + (DATA.updated || "");
+      } else {
+        $("gate").classList.remove("hidden");
+        $("gateErr").textContent = t("connErr");
+      }
+    });
+}
+
+/* ---------- render ---------- */
+function pctOf(v) {
+  var s = String(v == null ? "" : v).trim();
+  var m = s.match(/^([\d.]+)\s*\/\s*([\d.]+)$/);
+  if (m && parseFloat(m[2]) > 0) return Math.max(0, Math.min(100, parseFloat(m[1]) / parseFloat(m[2]) * 100));
+  m = s.match(/^([\d.]+)\s*%$/);
+  if (m) return Math.max(0, Math.min(100, parseFloat(m[1])));
+  return null;
+}
+function tileHtml(c) {
+  var pct = pctOf(c.value);
+  var visual;
+  if (pct != null) {
+    var C = 2 * Math.PI * 16;
+    visual = '<svg class="ring" viewBox="0 0 42 42"><circle class="trk" cx="21" cy="21" r="16" fill="none" stroke-width="4.5"/>' +
+      '<circle class="vl" cx="21" cy="21" r="16" fill="none" stroke-width="4.5" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pct / 100)).toFixed(1) + '"/></svg>';
+  } else {
+    visual = "";
+  }
+  var bar = pct == null ? '<div class="bar"><i></i></div>' : "";
+  var sub = pick(c, "sub");
+  return '<div class="tile"><div class="tv">' + visual + '<div class="num">' + esc(c.value) + "</div></div>" + bar +
+    '<div class="tl">' + esc(pick(c, "label")) + "</div>" +
+    (sub ? '<div class="ts">' + esc(sub) + "</div>" : "") + "</div>";
+}
+function render() {
+  if (!DATA) return;
+  var sections = DATA.sections || [];
+  var dec = null;
+  sections.forEach(function (s) { if (s.id === "decisions") dec = s; });
+  var decVal = dec && dec.counters && dec.counters.length ? dec.counters[0].value : "—";
+
+  $("strip").innerHTML =
+    '<div class="cell"><div class="lbl"><i></i>' + esc(t("sUpdated")) + '</div><div class="big">' + esc(DATA.updated || "—") + "</div></div>" +
+    '<div class="cell"><div class="lbl"><i></i>' + esc(t("sSections")) + '</div><div class="big">' + sections.length + "</div></div>" +
+    '<div class="cell"><div class="lbl"><i></i>' + esc(t("sDecisions")) + '</div><div class="big alert">' + esc(decVal) + "</div></div>" +
+    '<div class="cell"><div class="lbl"><i></i>' + esc(t("sClock")) + '</div><div class="big" id="clockVal">--:--:--</div></div>';
+  tickClock();
+
+  $("cards").innerHTML = sections.map(function (s) {
+    var acc = ACCENTS[s.accent] || ACCENTS.gold;
+    var tiles = (s.counters || []).map(tileHtml).join("");
+    return '<article class="sec' + (openId === s.id ? " active" : "") + '" data-id="' + esc(s.id) + '" style="--acc:' + acc + '">' +
+      '<div class="sec-head"><div class="sec-ic">' + icon(s.icon) + "</div><h2>" + esc(pick(s, "title")) + '</h2><span class="chev">' + CHEV + "</span></div>" +
+      '<div class="tiles">' + tiles + "</div>" +
+      '<div class="sec-foot"><button class="dbtn" data-act="details">' + esc(t("details")) + "</button></div></article>";
+  }).join("");
+
+  document.querySelectorAll(".sec").forEach(function (card) {
+    card.addEventListener("click", function () { toggleDetail(card.getAttribute("data-id")); });
+  });
+  renderDetail();
+}
+function renderDetail() {
+  var host = $("detailHost");
+  if (!openId || !DATA) { host.innerHTML = ""; return; }
+  var sec = null;
+  (DATA.sections || []).forEach(function (s) { if (s.id === openId) sec = s; });
+  if (!sec) { host.innerHTML = ""; return; }
+  var acc = ACCENTS[sec.accent] || ACCENTS.gold;
+  var groups = (sec.groups || []).map(function (g) {
+    var items = (g.items || []).map(function (it) { return "<li>" + esc(it) + "</li>"; }).join("");
+    return '<div class="grp"><h3>' + esc(pick(g, "title")) + "</h3><ul>" + items + "</ul></div>";
+  }).join("");
+  var links = (sec.links || []).map(function (l) {
+    return '<a class="lbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + EXT + "<span>" + esc(pick(l, "label")) + "</span></a>";
+  }).join("");
+  var body = groups + (links ? '<div class="links">' + links + "</div>" : "");
+  if (!body) body = '<div class="empty">' + esc(t("noDetails")) + "</div>";
+  host.innerHTML = '<section class="detail" style="--acc:' + acc + '">' +
+    '<div class="detail-head"><div class="sec-ic" style="--acc:' + acc + '">' + icon(sec.icon) + "</div><h2>" + esc(pick(sec, "title")) + "</h2>" +
+    '<button class="xbtn" id="detailClose" aria-label="' + esc(t("close")) + '">✕</button></div>' + body + "</section>";
+  $("detailClose").addEventListener("click", function (ev) { ev.stopPropagation(); toggleDetail(openId); });
+}
+function toggleDetail(id) {
+  openId = openId === id ? null : id;
+  document.querySelectorAll(".sec").forEach(function (c) { c.classList.toggle("active", c.getAttribute("data-id") === openId); });
+  renderDetail();
+  if (openId) {
+    var host = $("detailHost");
+    setTimeout(function () { host.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+  }
+}
+
+/* ---------- wiring ---------- */
+function tryEnter() {
+  var v = $("keyInput").value.trim();
+  if (!v) return;
+  KEY = v;
+  sessionStorage.setItem("admin_key", v);
+  $("gateErr").textContent = "";
+  load();
+}
+$("enterBtn").addEventListener("click", tryEnter);
+$("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") tryEnter(); });
+$("refreshBtn").addEventListener("click", load);
+$("retryBtn").addEventListener("click", load);
+$("lockBtn").addEventListener("click", function () {
+  sessionStorage.removeItem("admin_key");
+  KEY = ""; DATA = null; openId = null;
+  $("app").classList.add("hidden");
+  $("gate").classList.remove("hidden");
+  $("keyInput").value = "";
+  $("gateErr").textContent = "";
+});
+$("langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+$("gateLangBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+$("autoBtn").addEventListener("click", function () {
+  if (autoTimer) {
+    clearInterval(autoTimer); autoTimer = null;
+    $("autoBtn").classList.remove("on");
+  } else {
+    autoTimer = setInterval(load, 60000);
+    $("autoBtn").classList.add("on");
+  }
+});
+clockTimer = setInterval(tickClock, 1000);
+
+applyLang();
+if (KEY) load();
+</script>
+</body>
+</html>
