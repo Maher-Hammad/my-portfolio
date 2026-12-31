@@ -29,7 +29,6 @@
   ::selection{background:rgba(201,162,39,.35)}
   .wrap{max-width:1360px;margin:0 auto}
 
-  /* ---------- header ---------- */
   header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
   .brand{display:flex;align-items:center;gap:14px}
   .crest{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;
@@ -39,16 +38,19 @@
   .brand h1{font-size:clamp(20px,2.6vw,28px);font-weight:700;letter-spacing:.2px}
   .brand h1 span{color:var(--gold2)}
   .brand p{color:var(--mut);font-size:13px;margin-top:2px}
-  .actions{display:flex;gap:10px;align-items:center}
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .btn{cursor:pointer;border:1px solid var(--line);color:var(--txt);background:linear-gradient(180deg,rgba(201,162,39,.14),rgba(201,162,39,.05));
     padding:9px 18px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;transition:.2s}
   .btn:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-1px)}
   .btn.ghost{background:transparent;border-color:var(--line2);color:var(--mut)}
+  .btn.on{background:linear-gradient(180deg,rgba(201,162,39,.3),rgba(201,162,39,.12));color:var(--gold2);border-color:var(--gold)}
   .updated{color:var(--mut2);font-size:12px}
 
   .gold-rule{height:1px;margin:16px 0 22px;background:linear-gradient(90deg,transparent,var(--gold3),var(--gold),var(--gold3),transparent);opacity:.7}
 
-  /* ---------- KPI cards ---------- */
+  .rangebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .rangebar .rlbl{color:var(--mut);font-size:12.5px;font-weight:600}
+
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
   .kpi{position:relative;cursor:pointer;overflow:hidden;border-radius:18px;padding:18px 16px 14px;
     background:linear-gradient(165deg, rgba(255,255,255,.05), var(--card) 55%); border:1px solid var(--line2);
@@ -61,7 +63,6 @@
   .kpi .num{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.15;margin-top:6px;font-variant-numeric:tabular-nums}
   .kpi .sub{color:var(--mut2);font-size:11.5px;margin-top:2px}
 
-  /* ---------- panels & gauges ---------- */
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}
   .panel{border-radius:18px;padding:20px;background:linear-gradient(165deg, rgba(255,255,255,.04), var(--card) 60%);
     border:1px solid var(--line2); box-shadow:0 8px 26px rgba(0,0,0,.3)}
@@ -79,16 +80,14 @@
   .gauge .gv{font-size:19px;font-weight:700;margin-top:-64px;position:relative}
   .gauge .gl{color:var(--mut);font-size:12px;margin-top:26px}
 
-  /* bars */
   .bars{display:flex;flex-direction:column;gap:9px}
   .bar-row{display:grid;grid-template-columns:118px 1fr 44px;align-items:center;gap:10px;font-size:13px;cursor:pointer;border-radius:8px;padding:2px 4px}
   .bar-row:hover{background:rgba(255,255,255,.03)}
   .bar-row .nm{color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .bar-row .tr{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
   .bar-row .fl{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold),var(--gold2));transition:width .8s cubic-bezier(.2,.8,.25,1)}
-  .bar-row .ct{color:var(--mut);text-align:left;font-variant-numeric:tabular-nums}
+  .bar-row .ct{color:var(--mut);text-align:end;font-variant-numeric:tabular-nums}
 
-  /* daily chart */
   .chart{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:8px}
   .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
   .chart .bar{width:100%;max-width:30px;border-radius:6px 6px 2px 2px;min-height:3px;
@@ -96,7 +95,12 @@
   .chart .dl{color:var(--mut2);font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);max-height:52px;overflow:hidden}
   .chart .dv{color:var(--mut);font-size:10.5px;font-variant-numeric:tabular-nums}
 
-  /* ---------- table ---------- */
+  .hchart{display:flex;align-items:flex-end;gap:3px;height:110px;padding-top:6px}
+  .hchart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+  .hchart .bar{width:100%;border-radius:4px 4px 2px 2px;min-height:3px;background:linear-gradient(180deg,var(--gold2),var(--gold3));transition:height .8s cubic-bezier(.2,.8,.25,1)}
+  .hchart .hl{color:var(--mut2);font-size:9px;font-variant-numeric:tabular-nums}
+  .hchart .hv{color:var(--mut);font-size:9.5px;font-variant-numeric:tabular-nums}
+
   .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
   .chip{cursor:pointer;border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:999px;
     padding:6px 15px;font-family:inherit;font-size:12.5px;font-weight:600;transition:.18s}
@@ -106,7 +110,7 @@
     padding:7px 15px;color:var(--txt);font-family:inherit;font-size:13px;min-width:210px;outline:none}
   .search:focus{border-color:var(--gold)}
   table{width:100%;border-collapse:collapse;font-size:13px}
-  th{color:var(--mut);font-weight:500;text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
+  th{color:var(--mut);font-weight:500;text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
   td{padding:10px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:top}
   tbody tr{cursor:pointer;transition:.15s}
   tbody tr:hover{background:rgba(201,162,39,.05)}
@@ -122,18 +126,35 @@
   .empty{color:var(--mut2);text-align:center;padding:34px 0;font-size:13.5px}
   .more{display:block;margin:14px auto 0}
 
-  /* ---------- gate ---------- */
   #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(5,5,8,.86);backdrop-filter:blur(8px)}
-  #gate .box{width:min(400px,92vw);text-align:center;border-radius:22px;padding:36px 30px;
+  #gate .box{width:min(400px,92vw);text-align:center;border-radius:22px;padding:36px 30px;position:relative;
     background:linear-gradient(170deg,#15151d,#0c0c11);border:1px solid var(--line);box-shadow:var(--shadow)}
   #gate .crest{margin:0 auto 16px;width:64px;height:64px;font-size:27px}
   #gate h2{font-size:20px;margin-bottom:6px}
   #gate p{color:var(--mut);font-size:13px;margin-bottom:20px}
-  #gate input{width:100%;text-align:center;letter-spacing:2px;background:rgba(255,255,255,.04);border:1px solid var(--line2);
-    border-radius:12px;padding:13px;color:var(--txt);font-size:16px;font-family:inherit;outline:none}
+  #gate input{width:100%;text-align:center;letter-spacing:1px;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+    border-radius:12px;padding:13px;color:var(--txt);font-size:16px;font-family:inherit;outline:none;margin-bottom:10px}
   #gate input:focus{border-color:var(--gold)}
-  #gate .btn{width:100%;margin-top:14px;padding:12px;font-size:15px}
+  #gate .btn{width:100%;margin-top:6px;padding:12px;font-size:15px}
   #gateErr{color:var(--red);font-size:12.5px;min-height:18px;margin-top:10px}
+  #gateMsg{color:var(--green);font-size:12.5px;min-height:18px;margin-top:6px}
+  .linklike{cursor:pointer;color:var(--gold2);font-size:13px;text-decoration:underline;text-underline-offset:3px;display:inline-block;margin-top:14px}
+  .linklike:hover{color:var(--gold)}
+  .langBtn{position:absolute;top:14px;inset-inline-end:14px;padding:5px 13px;font-size:12px}
+
+  .modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,5,8,.8);backdrop-filter:blur(6px)}
+  .modal .box{width:min(400px,92vw);border-radius:22px;padding:30px;position:relative;
+    background:linear-gradient(170deg,#15151d,#0c0c11);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .modal h3{font-size:17px;margin-bottom:6px}
+  .modal p{color:var(--mut);font-size:12.5px;margin-bottom:16px}
+  .modal label{display:block;color:var(--mut);font-size:12.5px;margin:10px 0 5px}
+  .modal input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);border-radius:12px;
+    padding:11px 13px;color:var(--txt);font-size:15px;font-family:inherit;outline:none}
+  .modal input:focus{border-color:var(--gold)}
+  .modal .row{display:flex;gap:10px;margin-top:18px}
+  .modal .row .btn{flex:1;padding:11px}
+  .modal .err{color:var(--red);font-size:12.5px;min-height:18px;margin-top:10px}
+  .modal .ok{color:var(--green);font-size:12.5px;min-height:18px;margin-top:10px}
   .hidden{display:none!important}
   footer{margin-top:34px;text-align:center;color:var(--mut2);font-size:12px}
 </style>
@@ -142,11 +163,21 @@
 
 <div id="gate">
   <div class="box">
+    <button class="btn ghost langBtn" id="gateLangBtn">EN</button>
     <div class="crest">M</div>
-    <h2>لوحة تحليلات الموقع</h2>
-    <p>هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.</p>
-    <input id="keyInput" type="password" placeholder="مفتاح الإدارة" autocomplete="off">
-    <button class="btn" id="enterBtn">دخول</button>
+    <h2 data-i18n="gateTitle">لوحة تحليلات الموقع</h2>
+    <p data-i18n="gateSub">هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.</p>
+    <div id="loginForm">
+      <input id="keyInput" type="password" data-i18n-ph="keyPh" placeholder="مفتاح الإدارة" autocomplete="off">
+      <button class="btn" id="enterBtn" data-i18n="enter">دخول</button>
+      <div><span class="linklike" id="forgotLink" data-i18n="forgot">نسيت كلمة السر؟</span></div>
+    </div>
+    <div id="resetForm" class="hidden">
+      <input id="newKey1" type="password" data-i18n-ph="newKeyPh" placeholder="كلمة السر الجديدة (8 أحرف على الأقل)" autocomplete="new-password">
+      <input id="newKey2" type="password" data-i18n-ph="newKey2Ph" placeholder="أعد كتابة كلمة السر الجديدة" autocomplete="new-password">
+      <button class="btn" id="resetBtn" data-i18n="setNewKey">تعيين كلمة السر الجديدة</button>
+    </div>
+    <div id="gateMsg"></div>
     <div id="gateErr"></div>
   </div>
 </div>
@@ -156,73 +187,124 @@
     <div class="brand">
       <div class="crest">M</div>
       <div>
-        <h1>لوحة تحليلات <span>الموقع الشخصي</span></h1>
-        <p>كل زيارات صفحاتك الثلاث وتنزيلات السيرة الذاتية والرسائل، بمكان واحد</p>
+        <h1><span data-i18n="dashTitle1">لوحة تحليلات</span> <span data-i18n="dashTitle2">الموقع الشخصي</span></h1>
+        <p data-i18n="dashSub">كل زيارات صفحاتك الثلاث وتنزيلات السيرة الذاتية والرسائل، بمكان واحد</p>
       </div>
     </div>
     <div class="actions">
       <span class="updated" id="updatedAt"></span>
-      <button class="btn" id="refreshBtn">تحديث البيانات</button>
-      <button class="btn ghost" id="lockBtn">قفل</button>
+      <button class="btn ghost" id="langBtn">EN</button>
+      <button class="btn" id="refreshBtn" data-i18n="refresh">تحديث البيانات</button>
+      <button class="btn ghost" id="autoBtn" data-i18n="autoRefresh">تحديث تلقائي</button>
+      <button class="btn ghost" id="csvBtn" data-i18n="exportCsv">تصدير CSV</button>
+      <button class="btn ghost" id="copyBtn" data-i18n="copySummary">نسخ ملخص</button>
+      <button class="btn ghost" id="pwBtn" data-i18n="changePw">تغيير كلمة السر</button>
+      <button class="btn ghost" id="lockBtn" data-i18n="lock">قفل</button>
     </div>
   </header>
   <div class="gold-rule"></div>
+
+  <div class="rangebar" id="rangebar">
+    <span class="rlbl" data-i18n="rangeLbl">الفترة:</span>
+    <button class="chip on" data-r="all" data-i18n="rangeAll">الكل</button>
+    <button class="chip" data-r="today" data-i18n="rangeToday">اليوم</button>
+    <button class="chip" data-r="7" data-i18n="range7">آخر 7 أيام</button>
+    <button class="chip" data-r="30" data-i18n="range30">آخر 30 يوم</button>
+  </div>
 
   <section class="kpis" id="kpis"></section>
 
   <div class="grid">
     <div class="panel span4">
-      <h3>مؤشرات <b>الأداء</b></h3>
-      <div class="hint">نسب محدّثة من كل البيانات المسجلة</div>
+      <h3><span data-i18n="perfT1">مؤشرات</span> <b data-i18n="perfT2">الأداء</b></h3>
+      <div class="hint" data-i18n="perfHint">نسب محدّثة من كل البيانات المسجلة</div>
       <div class="gauges" id="gauges"></div>
     </div>
     <div class="panel span8">
-      <h3>الزيارات <b>آخر 14 يوم</b></h3>
-      <div class="hint">عدد الزيارات اليومية لصفحاتك</div>
+      <h3><span data-i18n="dailyT1">الزيارات</span> <b data-i18n="dailyT2">اليومية</b></h3>
+      <div class="hint" data-i18n="dailyHint">عدد الزيارات اليومية لصفحاتك</div>
       <div class="chart" id="dailyChart"></div>
     </div>
 
     <div class="panel span4">
-      <h3>البلاد</h3>
-      <div class="hint">اضغط على أي بلد لتصفية السجل</div>
+      <h3 data-i18n="countriesT">البلاد</h3>
+      <div class="hint" data-i18n="countriesHint">اضغط على أي بلد لتصفية السجل</div>
       <div class="bars" id="countries"></div>
     </div>
     <div class="panel span4">
-      <h3>الأجهزة والموديلات</h3>
-      <div class="hint">اضغط على أي جهاز لتصفية السجل</div>
+      <h3 data-i18n="devicesT">الأجهزة والموديلات</h3>
+      <div class="hint" data-i18n="devicesHint">اضغط على أي جهاز لتصفية السجل</div>
       <div class="bars" id="devices"></div>
     </div>
     <div class="panel span4">
-      <h3>الصفحات والمصادر</h3>
-      <div class="hint">أكثر الصفحات زيارة ومن أين جاء الزوار</div>
+      <h3 data-i18n="pagesT">الصفحات والمصادر</h3>
+      <div class="hint" data-i18n="pagesHint">أكثر الصفحات زيارة ومن أين جاء الزوار</div>
       <div class="bars" id="pages"></div>
       <div style="height:12px"></div>
       <div class="bars" id="referrers"></div>
+      <div style="height:12px"></div>
+      <div class="hint" data-i18n="browsersT" style="margin-bottom:8px">المتصفحات وأنظمة التشغيل</div>
+      <div class="bars" id="browsers"></div>
+      <div style="height:8px"></div>
+      <div class="bars" id="oses"></div>
+    </div>
+
+    <div class="panel span4">
+      <h3 data-i18n="hoursT">ساعات الذروة</h3>
+      <div class="hint" data-i18n="hoursHint">الزيارات حسب ساعة اليوم (بتوقيتك)</div>
+      <div class="hchart" id="hoursChart"></div>
+    </div>
+    <div class="panel span4">
+      <h3 data-i18n="clickedT">أكثر ما كبسوا عليه</h3>
+      <div class="hint" data-i18n="clickedHint">العناصر التي نقرها الزوار داخل الصفحات</div>
+      <div class="bars" id="clicked"></div>
+    </div>
+    <div class="panel span4">
+      <h3 data-i18n="labelsT">الروابط المرسلة لأشخاص</h3>
+      <div class="hint" data-i18n="labelsHint">الزيارات التي جاءت من روابط مخصصة مرسلة لشخص أو جهة</div>
+      <div class="bars" id="labels"></div>
     </div>
 
     <div class="panel span12">
-      <h3>سجل <b>الأحداث الكامل</b></h3>
-      <div class="hint">اضغط على أي صف لعرض كل تفاصيله. الزيارة تعني دخولاً، والجلسة تلخّص المدة والنقرات عند المغادرة</div>
+      <h3><span data-i18n="logT1">سجل</span> <b data-i18n="logT2">الأحداث الكامل</b></h3>
+      <div class="hint" data-i18n="logHint">اضغط على أي صف لعرض كل تفاصيله. الزيارة تعني دخولاً، والجلسة تلخّص المدة والنقرات عند المغادرة</div>
       <div class="filters" id="filters">
-        <button class="chip on" data-f="all">الكل</button>
-        <button class="chip" data-f="visit">الزيارات</button>
-        <button class="chip" data-f="cv_download">تنزيلات CV</button>
-        <button class="chip" data-f="visit_end">الجلسات والمدة</button>
-        <button class="chip" data-f="contact">الرسائل</button>
-        <input class="search" id="searchBox" type="text" placeholder="بحث: بلد، مدينة، جهاز، IP، اسم...">
+        <button class="chip on" data-f="all" data-i18n="fAll">الكل</button>
+        <button class="chip" data-f="visit" data-i18n="fVisits">الزيارات</button>
+        <button class="chip" data-f="cv_download" data-i18n="fCv">تنزيلات CV</button>
+        <button class="chip" data-f="visit_end" data-i18n="fSessions">الجلسات والمدة</button>
+        <button class="chip" data-f="contact" data-i18n="fContact">الرسائل</button>
+        <input class="search" id="searchBox" type="text" data-i18n-ph="searchPh" placeholder="بحث: بلد، مدينة، جهاز، IP، اسم...">
       </div>
       <div style="overflow-x:auto">
         <table>
-          <thead><tr><th>الوقت</th><th>النوع</th><th>الصفحة / الحدث</th><th>المكان</th><th>الجهاز</th><th>التفاصيل</th></tr></thead>
+          <thead><tr><th data-i18n="thTime">الوقت</th><th data-i18n="thType">النوع</th><th data-i18n="thEvent">الصفحة / الحدث</th><th data-i18n="thPlace">المكان</th><th data-i18n="thDevice">الجهاز</th><th data-i18n="thDetails">التفاصيل</th></tr></thead>
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <div class="empty hidden" id="noRows">لا توجد أحداث مطابقة بعد</div>
-      <button class="btn ghost more" id="moreBtn">عرض المزيد</button>
+      <div class="empty hidden" id="noRows" data-i18n="noRows">لا توجد أحداث مطابقة بعد</div>
+      <button class="btn ghost more" id="moreBtn" data-i18n="more">عرض المزيد</button>
     </div>
   </div>
 
-  <footer>بيانات الزوار تُحفظ 180 يوماً ثم تُحذف تلقائياً &nbsp;·&nbsp; Maher Hammad Portfolio Analytics</footer>
+  <footer><span data-i18n="footer">بيانات الزوار تُحفظ 180 يوماً ثم تُحذف تلقائياً</span> &nbsp;·&nbsp; Maher Hammad Portfolio Analytics</footer>
+</div>
+
+<div class="modal hidden" id="pwModal">
+  <div class="box">
+    <h3 data-i18n="changePw">تغيير كلمة السر</h3>
+    <p data-i18n="pwHint">اختر كلمة سر جديدة للوحة. القديمة تتوقف فوراً، وتبقى كلمة السر الاحتياطية عند مطوّر الموقع للطوارئ.</p>
+    <label data-i18n="pwNew">كلمة السر الجديدة (8 أحرف على الأقل)</label>
+    <input id="pwNew" type="password" autocomplete="new-password">
+    <label data-i18n="pwConfirm">أعد كتابة كلمة السر الجديدة</label>
+    <input id="pwNew2" type="password" autocomplete="new-password">
+    <div class="err" id="pwErr"></div>
+    <div class="ok" id="pwOk"></div>
+    <div class="row">
+      <button class="btn" id="pwSave" data-i18n="save">حفظ</button>
+      <button class="btn ghost" id="pwCancel" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
 </div>
 
 <svg width="0" height="0" style="position:absolute">
@@ -235,22 +317,128 @@
 
 <script>
 "use strict";
-var API = "https://portfolio-alerts.maher-hammad.workers.dev/api/events";
+var API = "https://portfolio-alerts.maher-hammad.workers.dev/api";
 var KEY = sessionStorage.getItem("admin_key") || "";
 var EVENTS = [];
 var filter = "all", search = "", shown = 60, preset = null;
+var range = "all", autoTimer = null;
+var LANG = localStorage.getItem("dash_lang") || "ar";
 
+var I18N = {
+  ar: {
+    gateTitle: "لوحة تحليلات الموقع", gateSub: "هذه الصفحة خاصة بصاحب الموقع. أدخل مفتاح الإدارة للمتابعة.",
+    keyPh: "مفتاح الإدارة", enter: "دخول", forgot: "نسيت كلمة السر؟",
+    newKeyPh: "كلمة السر الجديدة (8 أحرف على الأقل)", newKey2Ph: "أعد كتابة كلمة السر الجديدة", setNewKey: "تعيين كلمة السر الجديدة",
+    dashTitle1: "لوحة تحليلات", dashTitle2: "الموقع الشخصي", dashSub: "كل زيارات صفحاتك الثلاث وتنزيلات السيرة الذاتية والرسائل، بمكان واحد",
+    refresh: "تحديث البيانات", autoRefresh: "تحديث تلقائي", exportCsv: "تصدير CSV", copySummary: "نسخ ملخص",
+    changePw: "تغيير كلمة السر", lock: "قفل",
+    rangeLbl: "الفترة:", rangeAll: "الكل", rangeToday: "اليوم", range7: "آخر 7 أيام", range30: "آخر 30 يوم",
+    perfT1: "مؤشرات", perfT2: "الأداء", perfHint: "نسب محدّثة من كل البيانات المسجلة",
+    dailyT1: "الزيارات", dailyT2: "اليومية", dailyHint: "عدد الزيارات اليومية لصفحاتك",
+    countriesT: "البلاد", countriesHint: "اضغط على أي بلد لتصفية السجل",
+    devicesT: "الأجهزة والموديلات", devicesHint: "اضغط على أي جهاز لتصفية السجل",
+    pagesT: "الصفحات والمصادر", pagesHint: "أكثر الصفحات زيارة ومن أين جاء الزوار", browsersT: "المتصفحات وأنظمة التشغيل",
+    hoursT: "ساعات الذروة", hoursHint: "الزيارات حسب ساعة اليوم (بتوقيتك)",
+    clickedT: "أكثر ما كبسوا عليه", clickedHint: "العناصر التي نقرها الزوار داخل الصفحات",
+    labelsT: "الروابط المرسلة لأشخاص", labelsHint: "الزيارات التي جاءت من روابط مخصصة مرسلة لشخص أو جهة",
+    logT1: "سجل", logT2: "الأحداث الكامل", logHint: "اضغط على أي صف لعرض كل تفاصيله. الزيارة تعني دخولاً، والجلسة تلخّص المدة والنقرات عند المغادرة",
+    fAll: "الكل", fVisits: "الزيارات", fCv: "تنزيلات CV", fSessions: "الجلسات والمدة", fContact: "الرسائل",
+    searchPh: "بحث: بلد، مدينة، جهاز، IP، اسم...",
+    thTime: "الوقت", thType: "النوع", thEvent: "الصفحة / الحدث", thPlace: "المكان", thDevice: "الجهاز", thDetails: "التفاصيل",
+    noRows: "لا توجد أحداث مطابقة بعد", more: "عرض المزيد",
+    footer: "بيانات الزوار تُحفظ 180 يوماً ثم تُحذف تلقائياً",
+    pwHint: "اختر كلمة سر جديدة للوحة، وتتوقف القديمة فوراً.", pwNew: "كلمة السر الجديدة (8 أحرف على الأقل)", pwConfirm: "أعد كتابة كلمة السر الجديدة",
+    save: "حفظ", cancel: "إلغاء",
+    loading: "جارِ التحميل...", lastUpdate: "آخر تحديث: ",
+    badKey: "المفتاح غير صحيح، حاول مرة أخرى", connErr: "تعذّر الاتصال بالخادم، حاول مرة أخرى",
+    forgotSent: "إذا كان هناك طلب استعادة، أُرسل رابط إلى إيميلك maher-hammad@hotmail.com وإشعارات جوالك. الرابط صالح 30 دقيقة.",
+    pwMismatch: "كلمتا السر غير متطابقتين", pwShort: "كلمة السر قصيرة، 8 أحرف على الأقل",
+    pwDone: "تم تغيير كلمة السر بنجاح", resetDone: "تم تعيين كلمة السر الجديدة. سجّل دخولك بها الآن.",
+    resetExpired: "الرابط منتهٍ أو مستعمل. اطلب رابطاً جديداً من «نسيت كلمة السر؟».",
+    copied: "تم النسخ", noData: "لا بيانات بعد", direct: "دخول مباشر",
+    kVisits: "إجمالي الزيارات", kVisitsSub: "ضمن الفترة المختارة", kUniq: "زوار فريدون", kUniqSub: "حسب عنوان IP",
+    kToday: "زيارات اليوم", kCv: "تنزيلات الـCV", kCvSub: "أقوى إشارة اهتمام", kCvToday: "منها اليوم: ",
+    kAvg: "متوسط مدة الجلسة", kAvgSubPre: "من ", kAvgSubPost: " جلسة مكتملة",
+    kClicks: "إجمالي النقرات", kClicksSub: "داخل الصفحات", kRet: "زوار راجعون", kRetSub: "من الزيارات",
+    kCountries: "عدد البلاد", kTop: "الأول: ", kMsgs: "رسائل التواصل", kMsgsSub: "من نموذج الموقع",
+    gConv: "نسبة تنزيل CV من الزيارات", gRet: "نسبة الزوار الراجعين", gMob: "نسبة زيارات الموبايل", gDur: "المدة مقابل هدف 3 دقائق",
+    tagVisit: "زيارة", tagCv: "تنزيل CV", tagEnd: "جلسة", tagContact: "رسالة",
+    durM: "د ", durS: "ث", stayed: "قعد ", clicksW: " نقرات", downloaded: "نزّل: ",
+    fromW: "من ", noClicks: "بدون نقرات مسجلة", clickedOn: "كبس على: ", linkTo: " · رابط: ",
+    sumTitle: "ملخص لوحة البورتفوليو", sumVisits: "الزيارات", sumUniq: "زوار فريدون", sumCv: "تنزيلات CV",
+    sumMsgs: "رسائل", sumTopCountry: "أكثر بلد", sumAvg: "متوسط الجلسة"
+  },
+  en: {
+    gateTitle: "Website Analytics Dashboard", gateSub: "This page is private to the site owner. Enter the admin key to continue.",
+    keyPh: "Admin key", enter: "Enter", forgot: "Forgot your password?",
+    newKeyPh: "New password (at least 8 characters)", newKey2Ph: "Repeat the new password", setNewKey: "Set new password",
+    dashTitle1: "Analytics", dashTitle2: "Personal Website", dashSub: "Every visit to your three pages, CV downloads and messages, in one place",
+    refresh: "Refresh data", autoRefresh: "Auto-refresh", exportCsv: "Export CSV", copySummary: "Copy summary",
+    changePw: "Change password", lock: "Lock",
+    rangeLbl: "Period:", rangeAll: "All", rangeToday: "Today", range7: "Last 7 days", range30: "Last 30 days",
+    perfT1: "Performance", perfT2: "Indicators", perfHint: "Ratios computed from all recorded data",
+    dailyT1: "Daily", dailyT2: "Visits", dailyHint: "Visits per day across your pages",
+    countriesT: "Countries", countriesHint: "Click a country to filter the log",
+    devicesT: "Devices & Models", devicesHint: "Click a device to filter the log",
+    pagesT: "Pages & Sources", pagesHint: "Most visited pages and where visitors came from", browsersT: "Browsers & Operating Systems",
+    hoursT: "Peak Hours", hoursHint: "Visits by hour of day (your time)",
+    clickedT: "Most Clicked", clickedHint: "Elements visitors clicked inside the pages",
+    labelsT: "Links Sent to People", labelsHint: "Visits that arrived through personalised links sent to a person or company",
+    logT1: "Full", logT2: "Event Log", logHint: "Click any row to see all its details. A visit is an entry; a session summarises duration and clicks on exit",
+    fAll: "All", fVisits: "Visits", fCv: "CV Downloads", fSessions: "Sessions & Duration", fContact: "Messages",
+    searchPh: "Search: country, city, device, IP, name...",
+    thTime: "Time", thType: "Type", thEvent: "Page / Event", thPlace: "Location", thDevice: "Device", thDetails: "Details",
+    noRows: "No matching events yet", more: "Show more",
+    footer: "Visitor data is kept for 180 days, then deleted automatically",
+    pwHint: "Choose a new dashboard password. The old one stops working immediately.", pwNew: "New password (at least 8 characters)", pwConfirm: "Repeat the new password",
+    save: "Save", cancel: "Cancel",
+    loading: "Loading...", lastUpdate: "Last update: ",
+    badKey: "Incorrect key, please try again", connErr: "Could not reach the server, please try again",
+    forgotSent: "If a reset was requested, a link was sent to your email maher-hammad@hotmail.com and your phone notifications. The link is valid for 30 minutes.",
+    pwMismatch: "The two passwords do not match", pwShort: "Password too short, at least 8 characters",
+    pwDone: "Password changed successfully", resetDone: "Your new password is set. Sign in with it now.",
+    resetExpired: "This link has expired or was already used. Request a new one from “Forgot your password?”.",
+    copied: "Copied", noData: "No data yet", direct: "Direct",
+    kVisits: "Total Visits", kVisitsSub: "In the selected period", kUniq: "Unique Visitors", kUniqSub: "By IP address",
+    kToday: "Visits Today", kCv: "CV Downloads", kCvSub: "Strongest interest signal", kCvToday: "Today: ",
+    kAvg: "Avg. Session Duration", kAvgSubPre: "From ", kAvgSubPost: " completed sessions",
+    kClicks: "Total Clicks", kClicksSub: "Inside the pages", kRet: "Returning Visitors", kRetSub: "of visits",
+    kCountries: "Countries", kTop: "Top: ", kMsgs: "Contact Messages", kMsgsSub: "From the site form",
+    gConv: "CV downloads per visit", gRet: "Returning visitors", gMob: "Mobile visits", gDur: "Duration vs 3-minute goal",
+    tagVisit: "Visit", tagCv: "CV Download", tagEnd: "Session", tagContact: "Message",
+    durM: "m ", durS: "s", stayed: "Stayed ", clicksW: " clicks", downloaded: "Downloaded: ",
+    fromW: "From ", noClicks: "No clicks recorded", clickedOn: "Clicked: ", linkTo: " · Link: ",
+    sumTitle: "Portfolio dashboard summary", sumVisits: "Visits", sumUniq: "Unique visitors", sumCv: "CV downloads",
+    sumMsgs: "Messages", sumTopCountry: "Top country", sumAvg: "Avg. session"
+  }
+};
+var LABELS = {
+  ar: { page: "الصفحة", referrer: "جاء من", ip: "IP", country: "البلد", city: "المدينة", region: "المنطقة", isp: "مزود النت", device: "نوع الجهاز", deviceModel: "موديل الجهاز", os: "النظام", osVersion: "نسخة النظام", browser: "المتصفح", browserVersion: "نسخة المتصفح", cpuCores: "أنوية المعالج", ram: "الرام GB", connection: "الاتصال", battery: "البطارية", screen: "الشاشة", screenDetail: "تفاصيل الشاشة", viewport: "نافذة العرض", language: "اللغة", languages: "اللغات", timezone: "المنطقة الزمنية", localTime: "وقته المحلي", visitorType: "الزائر", campaign: "الحملة", linkLabel: "الرابط أُرسل إلى", userAgent: "User Agent", cv: "الملف المنزّل", durationSec: "المدة بالثواني", clicks: "النقرات", clicked: "كبس على", name: "الاسم", email: "الإيميل", company: "الشركة", message: "الرسالة" },
+  en: { page: "Page", referrer: "Came from", ip: "IP", country: "Country", city: "City", region: "Region", isp: "ISP", device: "Device type", deviceModel: "Device model", os: "OS", osVersion: "OS version", browser: "Browser", browserVersion: "Browser version", cpuCores: "CPU cores", ram: "RAM GB", connection: "Connection", battery: "Battery", screen: "Screen", screenDetail: "Screen detail", viewport: "Viewport", language: "Language", languages: "Languages", timezone: "Timezone", localTime: "Local time", visitorType: "Visitor", campaign: "Campaign", linkLabel: "Link sent to", userAgent: "User Agent", cv: "Downloaded file", durationSec: "Duration (sec)", clicks: "Clicks", clicked: "Clicked", name: "Name", email: "Email", company: "Company", message: "Message" }
+};
+function t(k) { return (I18N[LANG] && I18N[LANG][k]) || I18N.ar[k] || k; }
 var $ = function (id) { return document.getElementById(id); };
 
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t(el.getAttribute("data-i18n")); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
+  $("langBtn").textContent = LANG === "ar" ? "EN" : "عربي";
+  $("gateLangBtn").textContent = LANG === "ar" ? "EN" : "عربي";
+  if (EVENTS.length) render();
+}
+function setLang(l) { LANG = l; localStorage.setItem("dash_lang", l); applyLang(); }
+
 function fmtDate(ts) {
-  var d = new Date(ts);
-  return d.toLocaleDateString("ar-KW", { day: "numeric", month: "short" }) + " · " +
-         d.toLocaleTimeString("ar-KW", { hour: "2-digit", minute: "2-digit" });
+  var d = new Date(ts), loc = LANG === "ar" ? "ar-KW" : "en-GB";
+  return d.toLocaleDateString(loc, { day: "numeric", month: "short" }) + " · " +
+         d.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit" });
 }
 function durTxt(sec) {
   sec = parseInt(sec, 10) || 0;
   if (!sec) return "—";
-  return Math.floor(sec / 60) + "د " + (sec % 60) + "ث";
+  return Math.floor(sec / 60) + t("durM") + (sec % 60) + t("durS");
 }
 function pageName(p) {
   if (!p) return "—";
@@ -260,7 +448,7 @@ function pageName(p) {
   return p.replace(/^https?:\/\//, "").slice(0, 42);
 }
 function hostOf(u) {
-  if (!u || u === "(direct)") return "دخول مباشر";
+  if (!u || u === "(direct)") return t("direct");
   try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u.slice(0, 30); }
 }
 function countBy(list, fn) {
@@ -268,11 +456,19 @@ function countBy(list, fn) {
   list.forEach(function (e) { var k = fn(e); if (k) m[k] = (m[k] || 0) + 1; });
   return Object.keys(m).map(function (k) { return { k: k, n: m[k] }; }).sort(function (a, b) { return b.n - a.n; });
 }
+function rangeCutoff() {
+  var now = new Date();
+  if (range === "today") { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  if (range === "7") return now.getTime() - 7 * 86400000;
+  if (range === "30") return now.getTime() - 30 * 86400000;
+  return 0;
+}
+function ranged() { var c = rangeCutoff(); return c ? EVENTS.filter(function (e) { return e.ts >= c; }) : EVENTS.slice(); }
 
 /* ---------------- data ---------------- */
 function load() {
-  $("updatedAt").textContent = "جارِ التحميل...";
-  fetch(API, { headers: { "X-Admin-Key": KEY } })
+  $("updatedAt").textContent = t("loading");
+  fetch(API + "/events", { headers: { "X-Admin-Key": KEY } })
     .then(function (r) {
       if (r.status === 401) throw new Error("auth");
       return r.json();
@@ -281,44 +477,48 @@ function load() {
       EVENTS = j.events || [];
       $("gate").classList.add("hidden");
       $("app").classList.remove("hidden");
-      $("updatedAt").textContent = "آخر تحديث: " + new Date().toLocaleTimeString("ar-KW", { hour: "2-digit", minute: "2-digit" });
+      $("updatedAt").textContent = t("lastUpdate") + new Date().toLocaleTimeString(LANG === "ar" ? "ar-KW" : "en-GB", { hour: "2-digit", minute: "2-digit" });
       render();
     })
     .catch(function (e) {
       if (e.message === "auth") {
         sessionStorage.removeItem("admin_key");
         $("gate").classList.remove("hidden");
-        $("gateErr").textContent = "المفتاح غير صحيح، حاول مرة أخرى";
+        $("app").classList.add("hidden");
+        $("gateErr").textContent = t("badKey");
       } else {
-        $("gateErr").textContent = "تعذّر الاتصال بالخادم، حاول مرة أخرى";
+        $("gateErr").textContent = t("connErr");
       }
     });
 }
 
 /* ---------------- render ---------------- */
-function visits() { return EVENTS.filter(function (e) { return e.type === "visit"; }); }
-function cvs() { return EVENTS.filter(function (e) { return e.type === "cv_download"; }); }
-function ends() { return EVENTS.filter(function (e) { return e.type === "visit_end"; }); }
+function visits() { return ranged().filter(function (e) { return e.type === "visit"; }); }
+function cvs() { return ranged().filter(function (e) { return e.type === "cv_download"; }); }
+function ends() { return ranged().filter(function (e) { return e.type === "visit_end"; }); }
+function msgs() { return ranged().filter(function (e) { return e.type === "contact"; }); }
 
 function render() {
-  var v = visits(), cv = cvs(), en = ends();
+  var v = visits(), cv = cvs(), en = ends(), ms = msgs();
   var ips = {}; v.forEach(function (e) { if (e.ip) ips[e.ip] = 1; });
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var vToday = v.filter(function (e) { return e.ts >= today.getTime(); }).length;
+  var vToday = EVENTS.filter(function (e) { return e.type === "visit" && e.ts >= today.getTime(); }).length;
+  var cvToday = EVENTS.filter(function (e) { return e.type === "cv_download" && e.ts >= today.getTime(); }).length;
   var avgDur = en.length ? Math.round(en.reduce(function (s, e) { return s + (parseInt(e.durationSec, 10) || 0); }, 0) / en.length) : 0;
   var clicks = en.reduce(function (s, e) { return s + (parseInt(e.clicks, 10) || 0); }, 0);
   var ret = v.filter(function (e) { return /Returning/.test(e.visitorType || ""); }).length;
   var countries = countBy(v, function (e) { return e.country; });
 
   var kpis = [
-    { id: "visit", lbl: "إجمالي الزيارات", num: v.length, sub: "منذ بدء التسجيل" },
-    { id: "uniq", lbl: "زوار فريدون", num: Object.keys(ips).length, sub: "حسب عنوان IP" },
-    { id: "today", lbl: "زيارات اليوم", num: vToday, sub: today.toLocaleDateString("ar-KW", { weekday: "long", day: "numeric", month: "long" }) },
-    { id: "cv_download", lbl: "تنزيلات الـCV", num: cv.length, sub: "أقوى إشارة اهتمام" },
-    { id: "visit_end", lbl: "متوسط مدة الجلسة", num: durTxt(avgDur), sub: "من " + en.length + " جلسة مكتملة" },
-    { id: "clicks", lbl: "إجمالي النقرات", num: clicks, sub: "داخل الصفحات" },
-    { id: "returning", lbl: "زوار راجعون", num: ret, sub: v.length ? Math.round(ret / v.length * 100) + "% من الزيارات" : "" },
-    { id: "country", lbl: "عدد البلاد", num: countries.length, sub: countries.length ? "الأول: " + countries[0].k : "" }
+    { id: "visit", lbl: t("kVisits"), num: v.length, sub: t("kVisitsSub") },
+    { id: "uniq", lbl: t("kUniq"), num: Object.keys(ips).length, sub: t("kUniqSub") },
+    { id: "today", lbl: t("kToday"), num: vToday, sub: today.toLocaleDateString(LANG === "ar" ? "ar-KW" : "en-GB", { weekday: "long", day: "numeric", month: "long" }) },
+    { id: "cv_download", lbl: t("kCv"), num: cv.length, sub: t("kCvSub") + " · " + t("kCvToday") + cvToday },
+    { id: "visit_end", lbl: t("kAvg"), num: durTxt(avgDur), sub: t("kAvgSubPre") + en.length + t("kAvgSubPost") },
+    { id: "clicks", lbl: t("kClicks"), num: clicks, sub: t("kClicksSub") },
+    { id: "returning", lbl: t("kRet"), num: ret, sub: v.length ? Math.round(ret / v.length * 100) + "% " + t("kRetSub") : "" },
+    { id: "contact", lbl: t("kMsgs"), num: ms.length, sub: t("kMsgsSub") },
+    { id: "country", lbl: t("kCountries"), num: countries.length, sub: countries.length ? t("kTop") + countries[0].k : "" }
   ];
   $("kpis").innerHTML = kpis.map(function (k) {
     return '<div class="kpi" data-kpi="' + k.id + '"><div class="lbl"><i></i>' + k.lbl + '</div>' +
@@ -328,16 +528,12 @@ function render() {
     el.addEventListener("click", function () { kpiClick(el.getAttribute("data-kpi")); });
   });
 
-  /* gauges */
   var conv = v.length ? Math.round(cv.length / v.length * 100) : 0;
   var retP = v.length ? Math.round(ret / v.length * 100) : 0;
   var mob = v.length ? Math.round(v.filter(function (e) { return e.device === "Mobile"; }).length / v.length * 100) : 0;
   var durP = Math.min(100, Math.round(avgDur / 180 * 100));
   var gs = [
-    { v: conv, l: "نسبة تنزيل CV من الزيارات" },
-    { v: retP, l: "نسبة الزوار الراجعين" },
-    { v: mob, l: "نسبة زيارات الموبايل" },
-    { v: durP, l: "المدة مقابل هدف 3 دقائق" }
+    { v: conv, l: t("gConv") }, { v: retP, l: t("gRet") }, { v: mob, l: t("gMob") }, { v: durP, l: t("gDur") }
   ];
   var C = 2 * Math.PI * 44;
   $("gauges").innerHTML = gs.map(function (g) {
@@ -346,9 +542,9 @@ function render() {
       '<div class="gv">' + g.v + '%</div><div class="gl">' + g.l + '</div></div>';
   }).join("");
 
-  /* daily chart, last 14 days */
+  var ndays = range === "30" ? 30 : range === "7" ? 7 : range === "today" ? 1 : 14;
   var days = [];
-  for (var i = 13; i >= 0; i--) {
+  for (var i = ndays - 1; i >= 0; i--) {
     var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
     var n = v.filter(function (e) { return e.ts >= d.getTime() && e.ts < d.getTime() + 86400000; }).length;
     days.push({ d: d, n: n });
@@ -356,14 +552,32 @@ function render() {
   var max = Math.max.apply(null, days.map(function (x) { return x.n; }).concat([1]));
   $("dailyChart").innerHTML = days.map(function (x) {
     return '<div class="col"><div class="dv">' + (x.n || "") + '</div><div class="bar" style="height:' + Math.max(3, x.n / max * 105) + 'px"></div>' +
-      '<div class="dl">' + x.d.toLocaleDateString("ar-KW", { day: "numeric", month: "numeric" }) + '</div></div>';
+      '<div class="dl">' + x.d.toLocaleDateString(LANG === "ar" ? "ar-KW" : "en-GB", { day: "numeric", month: "numeric" }) + '</div></div>';
   }).join("");
 
-  /* bars */
+  var hours = new Array(24).fill(0);
+  v.forEach(function (e) { hours[new Date(e.ts).getHours()]++; });
+  var hmax = Math.max.apply(null, hours.concat([1]));
+  $("hoursChart").innerHTML = hours.map(function (n, h) {
+    return '<div class="col"><div class="hv">' + (n || "") + '</div><div class="bar" style="height:' + Math.max(3, n / hmax * 78) + 'px"></div>' +
+      '<div class="hl">' + h + '</div></div>';
+  }).join("");
+
   barList("countries", countries.slice(0, 8), "country");
   barList("devices", countBy(v, function (e) { return e.deviceModel || e.device; }).slice(0, 8), "device");
   barList("pages", countBy(v, function (e) { return pageName(e.page); }).slice(0, 5), null);
   barList("referrers", countBy(v, function (e) { return hostOf(e.referrer); }).slice(0, 5), null);
+  barList("browsers", countBy(v, function (e) { return e.browser; }).slice(0, 5), null);
+  barList("oses", countBy(v, function (e) { return e.os; }).slice(0, 5), null);
+  var clickedCounts = {};
+  en.forEach(function (e) {
+    String(e.clicked || "").split(/[,|;]/).forEach(function (s) {
+      s = s.trim(); if (s) clickedCounts[s] = (clickedCounts[s] || 0) + 1;
+    });
+  });
+  var clickedRows = Object.keys(clickedCounts).map(function (k) { return { k: k, n: clickedCounts[k] }; }).sort(function (a, b) { return b.n - a.n; }).slice(0, 8);
+  barList("clicked", clickedRows, null);
+  barList("labels", countBy(v, function (e) { return e.linkLabel; }).slice(0, 8), null);
 
   renderTable();
 }
@@ -371,10 +585,10 @@ function render() {
 function barList(id, rows, presetKey) {
   var max = rows.length ? rows[0].n : 1;
   $(id).innerHTML = rows.length ? rows.map(function (r) {
-    return '<div class="bar-row" data-preset="' + (presetKey || "") + '" data-val="' + r.k.replace(/"/g, "") + '">' +
-      '<div class="nm">' + r.k + '</div><div class="tr"><div class="fl" style="width:' + Math.round(r.n / max * 100) + '%"></div></div>' +
+    return '<div class="bar-row" data-preset="' + (presetKey || "") + '" data-val="' + String(r.k).replace(/"/g, "") + '">' +
+      '<div class="nm">' + String(r.k).replace(/</g, "&lt;") + '</div><div class="tr"><div class="fl" style="width:' + Math.round(r.n / max * 100) + '%"></div></div>' +
       '<div class="ct">' + r.n + '</div></div>';
-  }).join("") : '<div class="empty">لا بيانات بعد</div>';
+  }).join("") : '<div class="empty">' + t("noData") + '</div>';
   $(id).querySelectorAll(".bar-row").forEach(function (el) {
     el.addEventListener("click", function () {
       var pk = el.getAttribute("data-preset");
@@ -392,6 +606,7 @@ function kpiClick(id) {
   preset = null;
   if (id === "visit" || id === "uniq" || id === "today") setFilter("visit");
   else if (id === "cv_download") setFilter("cv_download");
+  else if (id === "contact") setFilter("contact");
   else if (id === "visit_end" || id === "clicks") setFilter("visit_end");
   else if (id === "returning") { setFilter("visit"); preset = { key: "visitorType", val: "Returning" }; renderTable(); }
   else if (id === "country") { document.getElementById("countries").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -405,6 +620,8 @@ function setFilter(f) {
 
 /* ---------------- table ---------------- */
 function rowMatches(e) {
+  var c = rangeCutoff();
+  if (c && e.ts < c) return false;
   if (filter !== "all" && e.type !== filter) return false;
   if (preset) {
     var val = String(e[preset.key] || "");
@@ -418,22 +635,22 @@ function rowMatches(e) {
   return true;
 }
 function typeTag(e) {
-  if (e.type === "visit") return '<span class="tag visit">زيارة</span>';
-  if (e.type === "cv_download") return '<span class="tag cv">تنزيل CV</span>';
-  if (e.type === "visit_end") return '<span class="tag end">جلسة</span>';
-  if (e.type === "contact") return '<span class="tag contact">رسالة</span>';
+  if (e.type === "visit") return '<span class="tag visit">' + t("tagVisit") + '</span>';
+  if (e.type === "cv_download") return '<span class="tag cv">' + t("tagCv") + '</span>';
+  if (e.type === "visit_end") return '<span class="tag end">' + t("tagEnd") + '</span>';
+  if (e.type === "contact") return '<span class="tag contact">' + t("tagContact") + '</span>';
   return '<span class="tag visit">' + e.type + '</span>';
 }
 function rowMain(e) {
-  if (e.type === "cv_download") return "نزّل: " + (e.cv || "CV") + " · " + pageName(e.page);
-  if (e.type === "visit_end") return "قعد " + durTxt(e.durationSec) + " · " + (e.clicks || 0) + " نقرات · " + pageName(e.page);
-  if (e.type === "contact") return "من " + (e.name || "") + " — " + String(e.message || "").slice(0, 60);
+  if (e.type === "cv_download") return t("downloaded") + (e.cv || "CV") + " · " + pageName(e.page);
+  if (e.type === "visit_end") return t("stayed") + durTxt(e.durationSec) + " · " + (e.clicks || 0) + t("clicksW") + " · " + pageName(e.page);
+  if (e.type === "contact") return t("fromW") + (e.name || "") + " — " + String(e.message || "").slice(0, 60);
   var s = pageName(e.page);
-  if (e.linkLabel) s += " · رابط: " + e.linkLabel;
+  if (e.linkLabel) s += t("linkTo") + e.linkLabel;
   return s;
 }
 function rowDetail(e) {
-  if (e.type === "visit_end") return e.clicked ? "كبس على: " + e.clicked : "بدون نقرات مسجلة";
+  if (e.type === "visit_end") return e.clicked ? t("clickedOn") + e.clicked : t("noClicks");
   if (e.type === "contact") return e.email || "";
   var parts = [];
   if (e.browser) parts.push(e.browser + (e.browserVersion ? " " + e.browserVersion : ""));
@@ -441,17 +658,17 @@ function rowDetail(e) {
   if (e.visitorType) parts.push(e.visitorType);
   return parts.join(" · ");
 }
-var LABELS = { page: "الصفحة", referrer: "جاء من", ip: "IP", country: "البلد", city: "المدينة", region: "المنطقة", isp: "مزود النت", device: "نوع الجهاز", deviceModel: "موديل الجهاز", os: "النظام", osVersion: "نسخة النظام", browser: "المتصفح", browserVersion: "نسخة المتصفح", cpuCores: "أنوية المعالج", ram: "الرام GB", connection: "الاتصال", battery: "البطارية", screen: "الشاشة", screenDetail: "تفاصيل الشاشة", viewport: "نافذة العرض", language: "اللغة", languages: "اللغات", timezone: "المنطقة الزمنية", localTime: "وقته المحلي", visitorType: "الزائر", campaign: "الحملة", linkLabel: "الرابط أُرسل إلى", userAgent: "User Agent", cv: "الملف المنزّل", durationSec: "المدة بالثواني", clicks: "النقرات", clicked: "كبس على", name: "الاسم", email: "الإيميل", company: "الشركة", message: "الرسالة" };
 function detailHtml(e) {
+  var L = LABELS[LANG] || LABELS.ar;
   var keys = Object.keys(e).filter(function (k) { return k !== "type" && k !== "ts" && e[k] !== "" && e[k] != null; });
   return '<div class="detail">' + keys.map(function (k) {
-    return "<div><b>" + (LABELS[k] || k) + ":</b><span>" + String(e[k]).replace(/</g, "&lt;") + "</span></div>";
+    return "<div><b>" + (L[k] || k) + ":</b><span>" + String(e[k]).replace(/</g, "&lt;") + "</span></div>";
   }).join("") + "</div>";
 }
 function renderTable() {
   var rows = EVENTS.filter(rowMatches);
   var slice = rows.slice(0, shown);
-  $("tbody").innerHTML = slice.map(function (e, i) {
+  $("tbody").innerHTML = slice.map(function (e) {
     return '<tr data-i="' + EVENTS.indexOf(e) + '"><td style="white-space:nowrap">' + fmtDate(e.ts) + '</td><td>' + typeTag(e) + '</td>' +
       '<td>' + rowMain(e).replace(/</g, "&lt;") + '</td>' +
       '<td>' + ([e.city, e.country].filter(Boolean).join("، ") || "—") + '</td>' +
@@ -469,27 +686,131 @@ function renderTable() {
   });
 }
 
+/* ---------------- extras: CSV, summary, auto-refresh ---------------- */
+function exportCsv() {
+  var rows = EVENTS.filter(rowMatches);
+  var keys = ["ts", "type", "page", "country", "city", "region", "ip", "isp", "device", "deviceModel", "os", "osVersion", "browser", "browserVersion", "referrer", "linkLabel", "visitorType", "campaign", "language", "timezone", "localTime", "screen", "connection", "cv", "durationSec", "clicks", "clicked", "name", "email", "company", "message", "userAgent"];
+  function cell(v) { v = v == null ? "" : String(v); return '"' + v.replace(/"/g, '""') + '"'; }
+  var lines = [keys.join(",")];
+  rows.forEach(function (e) {
+    lines.push(keys.map(function (k) { return cell(k === "ts" ? new Date(e.ts).toISOString() : e[k]); }).join(","));
+  });
+  var blob = new Blob(["\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "portfolio-events.csv";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+}
+function copySummary() {
+  var v = visits(), cv = cvs(), ms = msgs(), en = ends();
+  var ips = {}; v.forEach(function (e) { if (e.ip) ips[e.ip] = 1; });
+  var countries = countBy(v, function (e) { return e.country; });
+  var avgDur = en.length ? Math.round(en.reduce(function (s, e) { return s + (parseInt(e.durationSec, 10) || 0); }, 0) / en.length) : 0;
+  var txt = t("sumTitle") + " — " + new Date().toLocaleDateString(LANG === "ar" ? "ar-KW" : "en-GB") + "\n" +
+    t("sumVisits") + ": " + v.length + "\n" + t("sumUniq") + ": " + Object.keys(ips).length + "\n" +
+    t("sumCv") + ": " + cv.length + "\n" + t("sumMsgs") + ": " + ms.length + "\n" +
+    t("sumTopCountry") + ": " + (countries.length ? countries[0].k + " (" + countries[0].n + ")" : "—") + "\n" +
+    t("sumAvg") + ": " + durTxt(avgDur);
+  function done() { var b = $("copyBtn"); var old = b.textContent; b.textContent = t("copied"); setTimeout(function () { b.textContent = old; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(done);
+  else done();
+}
+
+/* ---------------- password: forgot / reset / change ---------------- */
+function forgot() {
+  $("gateErr").textContent = ""; $("gateMsg").textContent = "";
+  fetch(API + "/request-reset", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" })
+    .then(function () { $("gateMsg").textContent = t("forgotSent"); })
+    .catch(function () { $("gateMsg").textContent = t("forgotSent"); });
+}
+var resetToken = new URLSearchParams(location.search).get("reset") || "";
+function doReset() {
+  var a = $("newKey1").value, b = $("newKey2").value;
+  $("gateErr").textContent = ""; $("gateMsg").textContent = "";
+  if (a.length < 8) { $("gateErr").textContent = t("pwShort"); return; }
+  if (a !== b) { $("gateErr").textContent = t("pwMismatch"); return; }
+  fetch(API + "/reset-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: resetToken, newKey: a }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j.ok) {
+        resetToken = "";
+        history.replaceState(null, "", location.pathname);
+        $("resetForm").classList.add("hidden");
+        $("loginForm").classList.remove("hidden");
+        $("gateMsg").textContent = t("resetDone");
+      } else {
+        $("gateErr").textContent = t("resetExpired");
+      }
+    })
+    .catch(function () { $("gateErr").textContent = t("connErr"); });
+}
+function doChangePw() {
+  var a = $("pwNew").value, b = $("pwNew2").value;
+  $("pwErr").textContent = ""; $("pwOk").textContent = "";
+  if (a.length < 8) { $("pwErr").textContent = t("pwShort"); return; }
+  if (a !== b) { $("pwErr").textContent = t("pwMismatch"); return; }
+  fetch(API + "/change-password", { method: "POST", headers: { "Content-Type": "application/json", "X-Admin-Key": KEY }, body: JSON.stringify({ newKey: a }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      if (j.ok) {
+        KEY = a; sessionStorage.setItem("admin_key", a);
+        $("pwOk").textContent = t("pwDone");
+        $("pwNew").value = ""; $("pwNew2").value = "";
+        setTimeout(function () { $("pwModal").classList.add("hidden"); }, 1200);
+      } else {
+        $("pwErr").textContent = t("connErr");
+      }
+    })
+    .catch(function () { $("pwErr").textContent = t("connErr"); });
+}
+
 /* ---------------- wiring ---------------- */
 document.querySelectorAll("#filters .chip").forEach(function (c) {
   c.addEventListener("click", function () { preset = null; setFilter(c.getAttribute("data-f")); });
 });
+document.querySelectorAll("#rangebar .chip").forEach(function (c) {
+  c.addEventListener("click", function () {
+    range = c.getAttribute("data-r");
+    document.querySelectorAll("#rangebar .chip").forEach(function (x) { x.classList.toggle("on", x === c); });
+    shown = 60; render();
+  });
+});
 $("searchBox").addEventListener("input", function () { search = this.value; shown = 60; renderTable(); });
 $("moreBtn").addEventListener("click", function () { shown += 60; renderTable(); });
 $("refreshBtn").addEventListener("click", load);
+$("csvBtn").addEventListener("click", exportCsv);
+$("copyBtn").addEventListener("click", copySummary);
+$("autoBtn").addEventListener("click", function () {
+  if (autoTimer) { clearInterval(autoTimer); autoTimer = null; this.classList.remove("on"); }
+  else { autoTimer = setInterval(load, 60000); this.classList.add("on"); }
+});
 $("lockBtn").addEventListener("click", function () {
   sessionStorage.removeItem("admin_key"); KEY = "";
   $("app").classList.add("hidden"); $("gate").classList.remove("hidden");
 });
+$("langBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+$("gateLangBtn").addEventListener("click", function () { setLang(LANG === "ar" ? "en" : "ar"); });
+$("forgotLink").addEventListener("click", forgot);
+$("resetBtn").addEventListener("click", doReset);
+$("pwBtn").addEventListener("click", function () { $("pwModal").classList.remove("hidden"); });
+$("pwCancel").addEventListener("click", function () { $("pwModal").classList.add("hidden"); });
+$("pwSave").addEventListener("click", doChangePw);
 function tryEnter() {
   var v = $("keyInput").value.trim();
   if (!v) return;
   KEY = v; sessionStorage.setItem("admin_key", v);
-  $("gateErr").textContent = "";
+  $("gateErr").textContent = ""; $("gateMsg").textContent = "";
   load();
 }
 $("enterBtn").addEventListener("click", tryEnter);
 $("keyInput").addEventListener("keydown", function (e) { if (e.key === "Enter") tryEnter(); });
-if (KEY) load();
+if (resetToken) {
+  $("loginForm").classList.add("hidden");
+  $("resetForm").classList.remove("hidden");
+}
+applyLang();
+if (KEY && !resetToken) load();
 </script>
 </body>
 </html>
